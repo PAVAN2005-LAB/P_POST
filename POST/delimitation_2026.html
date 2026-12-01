@@ -13,6 +13,8 @@
     <script src="../COMPONENTS/components.js"></script>
     <script src="../DATA/delimitation_2026.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>mermaid.initialize({ startOnLoad: true, theme: 'base', themeVariables: { primaryColor: '#fef2f2', primaryBorderColor: '#d90429', primaryTextColor: '#111', lineColor: '#d90429', secondaryColor: '#f8fafc', tertiaryColor: '#fff' }});</script>
 </head>
 
 <body>
@@ -22,7 +24,7 @@
     <main class="container">
         <header>
             <h1>India's 2026 Delimitation Projections: 543 to 821 Lok Sabha Seats</h1>
-            <p class="meta">A state-by-state and district-by-district look at how India's parliament and state assemblies could expand under the 2026 Delimitation framework—without altering inter-state seat shares until 2051.</p>
+            <p class="meta">By Pavan &middot; December 2026 &mdash; A state-by-state and district-by-district look at how India's parliament and state assemblies could expand under the 2026 Delimitation framework without altering inter-state seat shares until 2051.</p>
         </header>
 
         <!-- SECTION I -->
@@ -39,6 +41,21 @@
             </div>
 
             <p>Across the 36 state and Union Territory schedules compiled here, total Lok Sabha strength rises from <strong>543 to 821 seats</strong> (+278 seats, or +51.2% due to upward rounding of fractional 1.5x allocations; macro estimates put it around ~824). Across the 31 legislatures with Assemblies, Vidhan Sabha seats rise from <strong>4,123 to 6,188</strong> (+2,065 seats, +50.1%), also creating headroom for the 33% Women's Reservation rollout.</p>
+
+            <h3>How the Two-Step Formula Works</h3>
+            <div class="mermaid" style="margin: 1.5rem 0 2rem 0; background: #fff; padding: 1.25rem; border: 1px solid #e2e8f0; overflow-x: auto;">
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '14px'}, 'flowchart': {'useMaxWidth': true, 'htmlLabels': true}}}%%
+flowchart TD
+    A["1971 Census State Shares (Protected till 2051)"] -->|"Uniform ~1.5x Expansion"| B["Lok Sabha: 543 &rarr; 821 (+278)<br/>Vidhan Sabha: 4,123 &rarr; 6,188 (+2,065)"]
+    B -->|"Intra-State Redistricting"| C["2011 Census District Baselines (~121.11 Cr)"]
+    C --> D["Fast-Growing Urban Hubs Gain Most Seats<br/>(NCR, MMR, Bengaluru, Hyderabad, Chennai, Pune)"]
+    B --> E["Enables 33% Women's Reservation Rollout"]
+    style A fill:#f8fafc,stroke:#64748b,stroke-width:1.5px
+    style B fill:#d90429,stroke:#d90429,color:#fff,stroke-width:2px
+    style C fill:#fef2f2,stroke:#d90429,stroke-width:1.5px
+    style D fill:#fff,stroke:#cbd5e1,stroke-width:1.5px
+    style E fill:#fff,stroke:#cbd5e1,stroke-width:1.5px
+            </div>
         </article>
 
         <!-- SECTION II -->
@@ -85,6 +102,11 @@
             <div class="table-caption">
                 <span>Click any map division or table row to inspect its states</span>
                 <span>RS = 233 elected Rajya Sabha seats (excl. 12 nominated)</span>
+            </div>
+
+            <h3>Lok Sabha Seats per 1 Rajya Sabha Seat (Before vs. After)</h3>
+            <div class="chart-box" style="height: 280px; margin-bottom: 1.5rem;">
+                <canvas id="regionRatioChart"></canvas>
             </div>
         </article>
 
@@ -189,6 +211,18 @@
             <h2>VI. Methodology &amp; Assumptions</h2>
             <p>These numbers come from an analytical projection workbook built on 2011 Census baselines and current seat allocations. Key assumptions:</p>
 
+            <div class="mermaid" style="margin: 1.5rem 0 2rem 0; background: #fff; padding: 1.25rem; border: 1px solid #e2e8f0; overflow-x: auto;">
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '14px'}, 'flowchart': {'useMaxWidth': true, 'htmlLabels': true}}}%%
+flowchart LR
+    A["Constitutional Ceilings<br/>LS: 850 | VS: 650"] --> B["36 State &amp; UT Schedules<br/>(~1.5x Uniform Scale)"]
+    B --> C["536 District Units<br/>(2011 Census Weights)"]
+    C --> D["Final Notification<br/>(Delimitation Commission)"]
+    style A fill:#f8fafc,stroke:#64748b,stroke-width:1.5px
+    style B fill:#fef2f2,stroke:#d90429,stroke-width:1.5px
+    style C fill:#d90429,stroke:#d90429,color:#fff,stroke-width:2px
+    style D fill:#fff,stroke:#cbd5e1,stroke-width:1.5px
+            </div>
+
             <div class="table-wrap" style="max-height: none;">
                 <table class="editorial-table">
                     <thead>
@@ -213,6 +247,7 @@
             <h3>References</h3>
             <p>All-India State &amp; District-Wise Seat Projections (2026 Delimitation Estimates) — 38-sheet workbook covering 36 States/UTs and 536 district units.</p>
             <p>Baseline framework: Constitution (132nd Amendment) Bill, 2026 &amp; Delimitation (Second) Bill, 2026 (2011 Census intra-state baselines; 1971 inter-state shares protected until 2051).</p>
+            <p style="margin-top: 1.5rem;"><a href="../index.html">&larr; Back to all posts</a></p>
         </div>
 
     </main>
@@ -663,7 +698,52 @@
                 renderRegionSection();
             });
 
+            function renderRegionRatioChart() {
+                const canvas = document.getElementById('regionRatioChart');
+                if (!canvas || typeof Chart === 'undefined') return;
+                new Chart(canvas, {
+                    type: 'bar',
+                    data: {
+                        labels: regionStats.map(r => r.name),
+                        datasets: [
+                            {
+                                label: 'Previous LS per 1 RS',
+                                data: regionStats.map(r => Number(r.prevRatio.toFixed(2))),
+                                backgroundColor: '#cbd5e1'
+                            },
+                            {
+                                label: 'Projected 2026 LS per 1 RS',
+                                data: regionStats.map(r => Number(r.newRatio.toFixed(2))),
+                                backgroundColor: '#d90429'
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                                labels: { font: { family: 'Inter, sans-serif', size: 12 } }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: { color: '#f1f5f9' },
+                                ticks: { font: { family: 'Inter, sans-serif', size: 11 } }
+                            },
+                            x: {
+                                grid: { display: false },
+                                ticks: { font: { family: 'Inter, sans-serif', size: 11 } }
+                            }
+                        }
+                    }
+                });
+            }
+
             renderRegionSection();
+            renderRegionRatioChart();
             populateDistrictSelector();
             renderChart();
             renderStateTable();

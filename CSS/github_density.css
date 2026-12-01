@@ -43,9 +43,8 @@
     border-collapse: collapse;
     font-family: 'Inter', sans-serif;
     background: #ffffff;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-    border-radius: 8px;
-    overflow: hidden;
+    border-top: 2px solid #ddd;
+    border-bottom: 2px solid #ddd;
 }
 
 .density-table th, 
