@@ -148,5 +148,5 @@ function initSubscribePopup() {
             dismiss();
             window.open('https://ppost1.substack.com/subscribe' + (email ? '?email=' + encodeURIComponent(email) : ''), '_blank', 'noopener,noreferrer');
         });
-    }, 3000);
+    }, 400);
 }

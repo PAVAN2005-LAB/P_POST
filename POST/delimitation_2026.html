@@ -17,10 +17,9 @@
     <link rel="stylesheet" href="../CSS/india_lag.css">
     <link rel="stylesheet" href="../CSS/delimitation_2026.css">
     <script src="../COMPONENTS/components.js"></script>
-    <script src="../DATA/delimitation_2026.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
-    <script>mermaid.initialize({ startOnLoad: true, theme: 'base', themeVariables: { primaryColor: '#fef2f2', primaryBorderColor: '#d90429', primaryTextColor: '#111', lineColor: '#d90429', secondaryColor: '#f8fafc', tertiaryColor: '#fff' }});</script>
+    <script defer src="../DATA/delimitation_2026.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -123,7 +122,7 @@ flowchart TD
             <div class="map-layout">
                 <div class="india-map-wrap">
                     <a href="../IMAGE/india_5_regions_2026.jpg" target="_blank" rel="noopener noreferrer" title="Open full-resolution map">
-                        <img src="../IMAGE/india_5_regions_2026.jpg" alt="India 5-Region Delimitation Map with State Boundaries and Seat Totals" class="india-map-img">
+                        <img src="../IMAGE/india_5_regions_2026.jpg" alt="India 5-Region Delimitation Map with State Boundaries and Seat Totals" class="india-map-img" loading="lazy" decoding="async">
                     </a>
                 </div>
 
@@ -332,7 +331,10 @@ flowchart LR
     <script>renderFooter();</script>
 
     <script>
-        (function () {
+        document.addEventListener('DOMContentLoaded', function () {
+            if (typeof mermaid !== 'undefined') {
+                mermaid.initialize({ startOnLoad: true, theme: 'base', themeVariables: { primaryColor: '#fef2f2', primaryBorderColor: '#d90429', primaryTextColor: '#111', lineColor: '#d90429', secondaryColor: '#f8fafc', tertiaryColor: '#fff' }});
+            }
             const DATA = window.DELIMITATION_DATA;
             if (!DATA) return;
 
@@ -836,7 +838,7 @@ flowchart LR
             renderStateTable();
             renderDistrictExplorer();
             renderMethodology();
-        })();
+        });
     </script>
 
 </body>
