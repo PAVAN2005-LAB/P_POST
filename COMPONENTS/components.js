@@ -16,7 +16,7 @@ function renderHeader(basePath) {
 function renderFooter() {
     document.write(`
     <footer>
-        &copy; 2026 PPOST. All rights reserved. <br>Transforming India from consumers to creators.
+        &copy; 2026 PPOST. All rights reserved.
     </footer>
     `);
 }
