@@ -191,15 +191,14 @@
 /* 5-Division India Map & Detail Layout */
 .map-layout {
     display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
+    grid-template-columns: 1fr;
     gap: 1.5rem;
-    align-items: center;
     margin: 1.5rem 0;
 }
 
 .india-map-wrap {
     width: 100%;
-    max-width: 380px;
+    max-width: 680px;
     margin: 0 auto;
 }
 
