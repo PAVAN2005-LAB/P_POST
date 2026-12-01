@@ -103,3 +103,63 @@ a {
 a:hover {
     text-decoration-color: var(--primary-color);
 }
+
+/* Responsive (iPad / Tablet & iPhone / Mobile) */
+@media (max-width: 900px) {
+    .container {
+        margin: 2.75rem auto;
+    }
+
+    h1 {
+        font-size: 2.3rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        margin: 1.75rem auto;
+        padding: 0 16px;
+    }
+
+    header {
+        margin-bottom: 2.5rem;
+    }
+
+    h1 {
+        font-size: 1.9rem;
+        line-height: 1.18;
+    }
+
+    .meta {
+        font-size: 1rem;
+        padding-bottom: 1.5rem;
+    }
+
+    h2 {
+        font-size: 1.45rem;
+        margin-top: 2.5rem;
+        margin-bottom: 1rem;
+    }
+
+    h3 {
+        font-size: 1.15rem;
+    }
+
+    p {
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+
+    .content-section {
+        margin-bottom: 2.5rem;
+    }
+
+    .conclusion {
+        margin-top: 2.75rem;
+        padding-top: 2rem;
+    }
+
+    .ref-box p {
+        word-break: break-word;
+    }
+}

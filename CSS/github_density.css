@@ -76,3 +76,24 @@
 .density-table tbody tr:hover {
     background-color: #f8fafc;
 }
+
+@media (max-width: 600px) {
+    .formula-box {
+        font-size: 1.15rem;
+        padding: 1.25rem 1rem;
+        letter-spacing: 1px;
+        margin: 1.75rem 0;
+        word-break: break-word;
+    }
+
+    .variable-list li {
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+
+    .density-table th,
+    .density-table td {
+        padding: 0.7rem 0.75rem;
+        font-size: 0.85rem;
+    }
+}

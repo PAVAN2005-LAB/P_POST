@@ -287,10 +287,50 @@ a:hover {
     text-decoration-color: var(--primary-color);
 }
 
-/* Responsive */
-@media (max-width: 600px) {
+/* Responsive (iPad / Tablet & iPhone / Mobile) */
+@media (max-width: 900px) {
+    .container {
+        margin: 2.75rem auto;
+    }
+
     h1 {
-        font-size: 2rem;
+        font-size: 2.3rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        margin: 1.75rem auto;
+        padding: 0 16px;
+    }
+
+    header {
+        margin-bottom: 2.5rem;
+    }
+
+    h1 {
+        font-size: 1.9rem;
+        line-height: 1.18;
+    }
+
+    .meta {
+        font-size: 1rem;
+        padding-bottom: 1.5rem;
+    }
+
+    h2 {
+        font-size: 1.45rem;
+        margin-top: 2.5rem;
+        margin-bottom: 1rem;
+    }
+
+    h3 {
+        font-size: 1.15rem;
+    }
+
+    p, li {
+        font-size: 1rem;
+        line-height: 1.7;
     }
 
     .process-grid {
@@ -308,6 +348,24 @@ a:hover {
     }
 
     .research-question {
-        padding: 1.5rem;
+        padding: 1.25rem;
+    }
+
+    .research-question p {
+        font-size: 1.05rem;
+    }
+
+    .callout-box {
+        padding: 1.1rem 1.25rem;
+    }
+
+    .workload-table th,
+    .workload-table td {
+        padding: 10px;
+        font-size: 0.85rem;
+    }
+
+    .ref-box p {
+        word-break: break-word;
     }
 }
