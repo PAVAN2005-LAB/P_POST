@@ -38,6 +38,7 @@ h1, h2, h3, h4, h5, h6, .navbar, .meta, .sidebar-info, .post-date, footer {
     background: #ffffff;
     border-bottom: 3px solid var(--primary-color);
     color: var(--text-color);
+    width: 100%;
     padding: 1rem 2rem;
     display: flex;
     justify-content: space-between;
@@ -56,6 +57,7 @@ h1, h2, h3, h4, h5, h6, .navbar, .meta, .sidebar-info, .post-date, footer {
 .nav-links {
     display: flex;
     gap: 1.5rem;
+    flex-shrink: 0;
 }
 
 .nav-link {
@@ -88,11 +90,16 @@ footer {
 .post-prev-next {
     display: flex;
     justify-content: space-between;
-    gap: 1rem;
+    align-items: flex-start;
+    gap: 1.5rem;
     margin-bottom: 1.5rem;
     padding-bottom: 1.5rem;
     border-bottom: 1px solid #eaeaea;
-    flex-wrap: wrap;
+}
+
+.post-prev-next > div {
+    flex: 1 1 0;
+    min-width: 0;
 }
 
 .back-posts-btn {
@@ -150,6 +157,15 @@ footer {
 
     .back-posts-wrap {
         padding: 0 16px;
+    }
+
+    .post-prev-next {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .post-prev-next > div {
+        text-align: left !important;
     }
 }
 
