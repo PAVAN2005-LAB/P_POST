@@ -94,4 +94,59 @@ function renderFooter() {
             });
         }
     }
+
+    initSubscribePopup();
+}
+
+function initSubscribePopup() {
+    try {
+        if (localStorage.getItem('ppost_sub_dismissed')) return;
+    } catch (e) {
+        return;
+    }
+
+    setTimeout(() => {
+        if (document.getElementById('sub-modal-overlay')) return;
+        const modalHtml = `
+        <div class="sub-modal-overlay" id="sub-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="sub-modal-title">
+            <div class="sub-modal">
+                <button type="button" class="sub-modal-close" id="sub-modal-close" aria-label="Close">&times;</button>
+                <h3 id="sub-modal-title">Stay Updated with PPOST</h3>
+                <p>Get notified when new essays and interactive datasets are published.</p>
+                <form class="sub-modal-form" id="sub-modal-form">
+                    <input type="email" name="email" class="sub-modal-input" placeholder="Enter your email address" aria-label="Email address" required>
+                    <button type="submit" class="sub-modal-btn">Subscribe</button>
+                </form>
+                <button type="button" class="sub-modal-later" id="sub-modal-later">Maybe later</button>
+            </div>
+        </div>
+        `;
+        document.body.insertAdjacentHTML('beforeend', modalHtml);
+
+        const overlay = document.getElementById('sub-modal-overlay');
+        const closeBtn = document.getElementById('sub-modal-close');
+        const laterBtn = document.getElementById('sub-modal-later');
+        const form = document.getElementById('sub-modal-form');
+
+        const dismiss = () => {
+            try { localStorage.setItem('ppost_sub_dismissed', '1'); } catch (e) {}
+            if (overlay) overlay.remove();
+        };
+
+        closeBtn.addEventListener('click', dismiss);
+        laterBtn.addEventListener('click', dismiss);
+        overlay.addEventListener('click', e => {
+            if (e.target === overlay) dismiss();
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') dismiss();
+        }, { once: true });
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            const email = form.email.value.trim();
+            dismiss();
+            window.open('https://ppost1.substack.com/subscribe' + (email ? '?email=' + encodeURIComponent(email) : ''), '_blank', 'noopener,noreferrer');
+        });
+    }, 3000);
 }

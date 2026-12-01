@@ -124,6 +124,126 @@ footer {
     transition: width 0.08s linear;
 }
 
+/* First-Visit Subscribe Popup Modal */
+.sub-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 17, 17, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 2000;
+}
+
+.sub-modal {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid var(--primary-color);
+    padding: 2rem 1.75rem 1.5rem 1.75rem;
+    font-family: 'Inter', sans-serif;
+}
+
+.sub-modal-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.85rem;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: #64748b;
+    cursor: pointer;
+    padding: 0.25rem 0.4rem;
+}
+
+.sub-modal-close:hover {
+    color: var(--text-color);
+}
+
+.sub-modal h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--text-color);
+}
+
+.sub-modal p {
+    margin: 0 0 1.25rem 0;
+    font-family: 'Lora', Georgia, serif;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: #4a5568;
+}
+
+.sub-modal-form {
+    display: flex;
+    gap: 0;
+    margin-bottom: 0.9rem;
+}
+
+.sub-modal-input {
+    flex: 1;
+    min-width: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.92rem;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid #cbd5e1;
+    border-right: none;
+    border-radius: 0;
+    outline: none;
+}
+
+.sub-modal-input:focus {
+    border-color: var(--primary-color);
+}
+
+.sub-modal-btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    padding: 0.7rem 1.2rem;
+    background: var(--primary-color);
+    color: #ffffff;
+    border: 1px solid var(--primary-color);
+    border-radius: 0;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.sub-modal-later {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.84rem;
+    color: #718096;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.sub-modal-later:hover {
+    color: var(--text-color);
+}
+
+@media (max-width: 480px) {
+    .sub-modal {
+        padding: 1.75rem 1.25rem 1.25rem 1.25rem;
+    }
+
+    .sub-modal-form {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .sub-modal-input {
+        border-right: 1px solid #cbd5e1;
+    }
+}
+
 .post-prev-next {
     display: flex;
     justify-content: space-between;
@@ -211,7 +331,8 @@ footer {
     .navbar,
     .back-posts-wrap,
     .controls-row,
-    .reading-progress {
+    .reading-progress,
+    .sub-modal-overlay {
         display: none !important;
     }
 
