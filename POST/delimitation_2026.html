@@ -93,18 +93,16 @@
                 <strong>2. Within States:</strong> District and constituency boundaries are redrawn using <strong>2011 Census</strong> population baselines (~121.09 crore nationally). Rapidly growing urban districts—NCR, Mumbai Metropolitan Region, Bengaluru, Hyderabad, Chennai, Pune, Ahmedabad, Surat, and Jaipur—absorb the bulk of the new seats.
             </div>
 
-            <p>Across the 36 state and Union Territory schedules compiled here, total Lok Sabha strength rises from <strong>543 to 821 seats</strong> (+278 seats, or +51.2% due to upward rounding of fractional 1.5x allocations; macro estimates put it around ~824). Across the 31 legislatures with Assemblies, Vidhan Sabha seats rise from <strong>4,123 to 6,188</strong> (+2,065 seats, +50.1%), also creating headroom for the 33% Women's Reservation rollout.</p>
-
-            <p><strong>Why 821 seats when the bill mentions 850?</strong> The Constitution (132nd Amendment) Bill raises the <em>maximum constitutional ceiling</em> from <strong>550 to 850</strong>—just as the previous 550 ceiling sat above the <strong>543</strong> actual elected seats (leaving a 7-seat buffer). Under a ~50% expansion of the 543 elected seats, actual projected allocations sum to <strong>821 seats</strong> (macro ~824), leaving a ~29-seat constitutional buffer below the 850 cap for future Union Territory or state adjustments.</p>
+            <p>Across the 36 state and Union Territory schedules compiled here, total Lok Sabha strength rises from <strong>543 to 821 seats</strong> (+278 seats, or +51.2%, within the raised 850-seat constitutional ceiling; see FAQ below on the 821 vs. 850 distinction). Across the 31 legislatures with Assemblies, Vidhan Sabha seats rise from <strong>4,123 to 6,188</strong> (+2,065 seats, +50.1%), creating headroom for the 33% Women's Reservation rollout (~271 reserved Lok Sabha seats).</p>
 
             <h3>How the Two-Step Formula Works</h3>
             <div class="mermaid" style="margin: 1.5rem 0 2rem 0; background: #fff; padding: 1.25rem; border: 1px solid #e2e8f0; overflow-x: auto;">
 %%{init: {'theme': 'base', 'themeVariables': {'fontSize': '14px'}, 'flowchart': {'useMaxWidth': true, 'htmlLabels': true}}}%%
 flowchart TD
     A["1971 Census State Shares (Protected till 2051)"] -->|"Uniform ~1.5x Expansion"| B["Lok Sabha: 543 &rarr; 821 (+278)<br/>Vidhan Sabha: 4,123 &rarr; 6,188 (+2,065)"]
-    B -->|"Intra-State Redistricting"| C["2011 Census District Baselines (~121.11 Cr)"]
+    B -->|"Intra-State Redistricting"| C["2011 Census District Baselines (~121.09 Cr)"]
     C --> D["Fast-Growing Urban Hubs Gain Most Seats<br/>(NCR, MMR, Bengaluru, Hyderabad, Chennai, Pune)"]
-    B --> E["Enables 33% Women's Reservation Rollout"]
+    B --> E["Enables 33% Women's Reservation (~271 LS Seats)"]
     style A fill:#f8fafc,stroke:#64748b,stroke-width:1.5px
     style B fill:#d90429,stroke:#d90429,color:#fff,stroke-width:2px
     style C fill:#fef2f2,stroke:#d90429,stroke-width:1.5px
@@ -225,7 +223,7 @@ flowchart TD
             </div>
             <div class="table-caption">
                 <span id="state-table-count">Showing 36 of 36 entities</span>
-                <span>Click any row to view its districts</span>
+                <span>Click any row to view its districts &middot; <button type="button" id="export-states-csv" class="copy-link-btn" style="font-size:0.8rem;">Download CSV</button></span>
             </div>
         </article>
 
@@ -259,7 +257,7 @@ flowchart TD
             </div>
             <div class="table-caption">
                 <span id="district-table-count"></span>
-                <span id="district-total-summary"></span>
+                <span><span id="district-total-summary"></span> &middot; <button type="button" id="export-districts-csv" class="copy-link-btn" style="font-size:0.8rem;">Download CSV</button></span>
             </div>
         </article>
 
@@ -271,14 +269,16 @@ flowchart TD
             <div class="mermaid" style="margin: 1.5rem 0 2rem 0; background: #fff; padding: 1.25rem; border: 1px solid #e2e8f0; overflow-x: auto;">
 %%{init: {'theme': 'base', 'themeVariables': {'fontSize': '14px'}, 'flowchart': {'useMaxWidth': true, 'htmlLabels': true}}}%%
 flowchart LR
-    A["Constitutional Ceilings<br/>LS: 850 | VS: 650"] --> B["36 State &amp; UT Schedules<br/>(~1.5x Uniform Scale)"]
-    B --> C["536 District Units<br/>(2011 Census Weights)"]
-    C --> D["Final Notification<br/>(Delimitation Commission)"]
+    A["Constitutional Ceilings<br/>LS: 850 | VS: 650"] --> B["Model: 36 State &amp; UT Schedules<br/>(~1.5x Uniform Scale)"]
+    B --> C["Model: 536 District Units<br/>(2011 Census Weights)"]
+    C -.->|"External Statutory Process"| D["Delimitation Commission<br/>(Official Notification)"]
     style A fill:#f8fafc,stroke:#64748b,stroke-width:1.5px
     style B fill:#fef2f2,stroke:#d90429,stroke-width:1.5px
     style C fill:#d90429,stroke:#d90429,color:#fff,stroke-width:2px
-    style D fill:#fff,stroke:#cbd5e1,stroke-width:1.5px
+    style D fill:#fff,stroke:#64748b,stroke-width:1.5px,stroke-dasharray: 5 5
             </div>
+
+            <p style="font-size: 0.95rem; color: #4a5568;"><strong>Note on rounding &amp; integral multiples:</strong> State schedules sum to <strong>821 LS</strong> (vs. ~824 in macro estimates) because odd-numbered states round up half-seats individually while keeping 1-seat UTs unchanged. Additionally, under a flat 1.5x scale, some states' projected Assembly totals are not exact integral multiples of their projected Lok Sabha seats (for example, Rajasthan's 300 VS vs. 38 LS), which the statutory Delimitation Commission resolves when drawing final boundaries.</p>
 
             <div class="table-wrap" style="max-height: none;">
                 <table class="editorial-table">
@@ -315,9 +315,9 @@ flowchart LR
 
         <!-- CONCLUSION -->
         <div class="conclusion">
-            <h2>Final Conclusion</h2>
-            <p>Expansion to ~821 Lok Sabha and ~6,188 Vidhan Sabha seats solves an old federal problem with a simple trade-off: protect state-level power balances until 2051, while letting fast-growing cities and districts finally catch up inside their own states.</p>
-            <p>These are unofficial planning projections based on 2011 Census data. Actual constituency boundaries and final seat counts will only be settled once the statutory Delimitation Commission issues its orders.</p>
+            <h2>What Happens Next</h2>
+            <p>Expanding to ~821 Lok Sabha and ~6,188 Vidhan Sabha seats resolves an old federal deadlock by protecting inter-state shares until 2051 while letting fast-growing urban districts catch up inside their own states.</p>
+            <p>Before any new boundaries take effect for the 2029 general election, the constitutional amendment must clear the Rajya Sabha, secure ratification by at least half of India's state legislatures, and be operationalized by the statutory Delimitation Commission.</p>
         </div>
 
         <div class="ref-box">
@@ -636,21 +636,49 @@ flowchart LR
                 renderStateTable();
             });
 
+            function downloadCsv(filename, rows) {
+                const csv = rows.map(r => r.map(cell => '"' + String(cell ?? '').replace(/"/g, '""') + '"').join(',')).join('\n');
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                a.click();
+                URL.revokeObjectURL(url);
+            }
+
+            function syncHash(code) {
+                if (history.replaceState) {
+                    history.replaceState(null, '', '#state=' + encodeURIComponent(code));
+                }
+            }
+
+            const hashMatch = window.location.hash.match(/state=([A-Za-z]{2})/);
+            if (hashMatch && DATA.districts[hashMatch[1].toUpperCase()]) {
+                state.selectedCode = hashMatch[1].toUpperCase();
+            }
+
             els.stateTbody.addEventListener('click', e => {
                 const tr = e.target.closest('tr[data-code]');
                 if (!tr) return;
                 state.selectedCode = tr.dataset.code;
                 state.districtQuery = '';
                 els.districtSearch.value = '';
+                syncHash(state.selectedCode);
                 renderStateTable();
                 renderDistrictExplorer();
-                document.getElementById('district-explorer-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                const target = document.getElementById('district-explorer-section');
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                target.style.transition = 'background-color 0.4s ease';
+                target.style.backgroundColor = '#fef2f2';
+                setTimeout(() => { target.style.backgroundColor = ''; }, 900);
             });
 
             els.districtSelect.addEventListener('change', e => {
                 state.selectedCode = e.target.value;
                 state.districtQuery = '';
                 els.districtSearch.value = '';
+                syncHash(state.selectedCode);
                 renderStateTable();
                 renderDistrictExplorer();
             });
@@ -658,6 +686,21 @@ flowchart LR
             els.districtSearch.addEventListener('input', e => {
                 state.districtQuery = e.target.value;
                 renderDistrictExplorer();
+            });
+
+            document.getElementById('export-states-csv').addEventListener('click', () => {
+                const list = getFilteredSortedStates();
+                const rows = [['State / UT', 'Code', 'Category', '2011 Pop (Cr)', 'Current LS', 'Projected LS', 'LS Gain', 'Current VS', 'Projected VS', 'VS Gain', 'Key Drivers']];
+                list.forEach(s => rows.push([s.name, s.code, s.category, s.population_cr, s.curr_ls, s.proj_ls, s.ls_net, s.curr_vs ?? 'N/A', s.proj_vs ?? 'N/A', s.curr_vs !== null ? s.vs_net : 'N/A', s.highlights]));
+                downloadCsv('delimitation_2026_states.csv', rows);
+            });
+
+            document.getElementById('export-districts-csv').addEventListener('click', () => {
+                const dData = DATA.districts[state.selectedCode];
+                if (!dData) return;
+                const rows = [['State', 'District / Cluster', 'Region', 'Current VS', 'Projected VS', 'Lok Sabha Capacity']];
+                dData.districts.forEach(d => rows.push([state.selectedCode, d.district, d.region, d.curr_vs, d.proj_vs, d.ls_cap]));
+                downloadCsv(`delimitation_2026_${state.selectedCode}_districts.csv`, rows);
             });
 
             // 5-Region Map & Lok Sabha : Rajya Sabha Ratio
