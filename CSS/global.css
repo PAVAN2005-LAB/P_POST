@@ -78,6 +78,28 @@ footer {
     font-size: 0.85rem;
 }
 
+.back-posts-wrap {
+    margin-bottom: 2rem;
+}
+
+.back-posts-btn {
+    display: inline-block;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-color);
+    text-decoration: none;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.back-posts-btn:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
 /* Global Responsive (iPad / Tablet & iPhone / Mobile) */
 .mermaid {
     max-width: 100%;

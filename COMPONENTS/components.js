@@ -14,8 +14,13 @@ function renderHeader(basePath) {
 }
 
 function renderFooter() {
+    const isPost = window.location.pathname.toLowerCase().includes('/post/');
+    const backBtn = isPost
+        ? '<div class="back-posts-wrap"><a href="../index.html" class="back-posts-btn">&larr; Back to all posts</a></div>'
+        : '';
     document.write(`
     <footer>
+        ${backBtn}
         &copy; 2026 PPOST. All rights reserved.
     </footer>
     `);

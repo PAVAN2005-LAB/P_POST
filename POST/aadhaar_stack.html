@@ -46,14 +46,14 @@
             <h3>The Three-Layer Model</h3>
             <p>Aadhaar authentication is not a simple database lookup. It operates through a layered framework of regulated entities:</p>
 
-            <div style="background: #f8f9fa; padding: 1.5rem 2rem; border-radius: 8px; margin: 2rem 0; border-left: 4px solid var(--accent-color);">
+            <div style="background: #f8f9fa; padding: 1.5rem 2rem; border-radius: 0; margin: 2rem 0; border-left: 4px solid var(--accent-color);">
                 <p style="margin-bottom: 0.5rem;"><strong>Layer 1 — Authentication User Agency (AUA):</strong> The entity requesting verification. Your bank, telecom provider, or DigiLocker.</p>
                 <p style="margin-bottom: 0.5rem;"><strong>Layer 2 — Authentication Service Agency (ASA):</strong> Licensed intermediary with a secure, encrypted leased-line connection to UIDAI. Only ASAs can directly communicate with the CIDR.</p>
                 <p style="margin-bottom: 0;"><strong>Layer 3 — Central Identities Data Repository (CIDR):</strong> UIDAI's core database. Contains biometric templates, demographic data, and Aadhaar numbers for 1.4 billion residents.</p>
             </div>
 
             <h3>Authentication Flow (System Design)</h3>
-            <div class="mermaid" style="margin: 2rem 0; background: #fff; padding: 2rem; border-radius: 8px; border: 1px solid #e2e8f0; min-height: 500px; overflow-x: auto;">
+            <div class="mermaid" style="margin: 2rem 0; background: #fff; padding: 2rem; border-radius: 0; border: 1px solid #e2e8f0; min-height: 500px; overflow-x: auto;">
 %%{init: {'theme': 'base', 'themeVariables': {'fontSize': '16px'}, 'flowchart': {'useMaxWidth': false, 'htmlLabels': true}}}%%
 graph TD
     A["📱 User Device"] -->|"OTP / Biometric"| B["🏦 AUA — Bank / Telecom"]
@@ -137,7 +137,7 @@ graph TD
             <h3>The Architecture</h3>
             <p>DigiLocker uses a <strong>microservices-based architecture</strong> with a decentralized data exchange model:</p>
 
-            <div class="mermaid" style="margin: 2rem 0; background: #fff; padding: 2rem; border-radius: 8px; border: 1px solid #e2e8f0; min-height: 450px; overflow-x: auto;">
+            <div class="mermaid" style="margin: 2rem 0; background: #fff; padding: 2rem; border-radius: 0; border: 1px solid #e2e8f0; min-height: 450px; overflow-x: auto;">
 graph TD
     A["👤 Citizen"] -->|"Aadhaar OTP"| B["📱 DigiLocker App"]
     B -->|"OAuth 2.0"| C["🔗 API Setu\n(Middleware)"]
@@ -185,7 +185,7 @@ graph TD
             <h3>Why OTP Delays Happen</h3>
             <p>The most common complaint about Aadhaar verification is OTP delay. When you request an OTP and it takes 30-60 seconds instead of arriving instantly, the bottleneck is almost never UIDAI's CIDR. The delay chain typically looks like this:</p>
 
-            <div style="background: #f8f9fa; padding: 1.5rem 2rem; border-radius: 8px; margin: 2rem 0; font-size: 1rem; line-height: 2;">
+            <div style="background: #f8f9fa; padding: 1.5rem 2rem; border-radius: 0; margin: 2rem 0; font-size: 1rem; line-height: 2;">
                 <strong>You tap "Send OTP"</strong><br>
                 → App sends request to AUA backend (50-200ms)<br>
                 → AUA forwards to ASA via encrypted channel (100-300ms)<br>
