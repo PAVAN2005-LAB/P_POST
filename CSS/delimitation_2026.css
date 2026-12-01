@@ -188,7 +188,130 @@
     -webkit-overflow-scrolling: touch;
 }
 
+/* 5-Division India Map & Detail Layout */
+.map-layout {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 1.5rem;
+    align-items: center;
+    margin: 1.5rem 0;
+}
+
+.india-map-wrap {
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
+}
+
+.india-map-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+}
+
+.map-zone {
+    cursor: pointer;
+    stroke: #ffffff;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    transition: fill 0.18s ease, opacity 0.18s ease;
+}
+
+.map-zone:hover {
+    opacity: 0.88;
+}
+
+.map-zone.active {
+    fill: #d90429 !important;
+}
+
+.map-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    fill: #1e293b;
+    pointer-events: none;
+    text-anchor: middle;
+}
+
+.map-label.active-label {
+    fill: #ffffff;
+}
+
+.map-sublabel {
+    font-family: 'Inter', sans-serif;
+    font-size: 9.5px;
+    font-weight: 600;
+    fill: #475569;
+    pointer-events: none;
+    text-anchor: middle;
+}
+
+.map-sublabel.active-label {
+    fill: #fee2e2;
+}
+
+.region-detail-box {
+    background: #f8f9fa;
+    border-left: 4px solid var(--primary-color);
+    padding: 1.15rem 1.25rem;
+    font-family: 'Inter', sans-serif;
+}
+
+.region-detail-box h3 {
+    margin-top: 0;
+    margin-bottom: 0.4rem;
+    font-size: 1.15rem;
+    color: var(--text-color);
+}
+
+.region-states-list {
+    font-size: 0.84rem;
+    color: #64748b;
+    margin-bottom: 1rem;
+    line-height: 1.45;
+}
+
+.region-stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.region-stat {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    padding: 0.65rem 0.75rem;
+}
+
+.region-stat-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.region-stat-val {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-top: 0.2rem;
+}
+
+.region-stat-sub {
+    font-size: 0.78rem;
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-top: 0.1rem;
+}
+
 @media (max-width: 768px) {
+    .map-layout {
+        grid-template-columns: 1fr;
+    }
+
     .controls-row {
         gap: 0.75rem;
     }

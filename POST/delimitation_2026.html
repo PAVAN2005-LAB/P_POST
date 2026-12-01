@@ -42,8 +42,85 @@
         </article>
 
         <!-- SECTION II -->
+        <article class="content-section" id="regional-map-section">
+            <h2>II. Five-Region Map &amp; the Lok Sabha–Rajya Sabha Ratio</h2>
+
+            <p>Grouping all 36 States and Union Territories into five geographic divisions—<strong>North</strong>, <strong>Central</strong>, <strong>East &amp; Northeast</strong>, <strong>West</strong>, and <strong>South</strong>—shows how seat expansion affects both parliamentary chambers. While the Lok Sabha expands from 543 to 821 seats, the elected Rajya Sabha remains at <strong>233 seats</strong>, shifting the national ratio from <strong>2.33</strong> to <strong>3.52 Lok Sabha seats per 1 Rajya Sabha seat</strong> (+1.19).</p>
+
+            <div class="map-layout">
+                <div class="india-map-wrap">
+                    <svg viewBox="0 0 400 440" class="india-map-svg" id="india-region-map" role="img" aria-label="India 5-Region Delimitation Map">
+                        <!-- NORTH: JK, LA, HP, PB, CH, UK, HR, DL, RJ -->
+                        <path class="map-zone" data-region="North" fill="#e2e8f0"
+                              d="M115,18 L158,12 L192,28 L208,52 L196,76 L212,92 L202,116 L178,126 L166,144 L154,148 L142,172 L114,196 L82,190 L60,168 L74,142 L98,118 L108,92 L98,66 L112,42 Z" />
+
+                        <!-- CENTRAL: UP, MP, CG -->
+                        <path class="map-zone active" data-region="Central" fill="#fecaca"
+                              d="M166,144 L178,126 L202,116 L236,128 L256,146 L248,176 L238,202 L226,238 L208,246 L194,228 L154,222 L134,210 L142,172 L154,148 Z" />
+
+                        <!-- EAST & NORTHEAST: BR, JH, WB, OR, SK, AS, AR, NL, MN, MZ, TR, ML -->
+                        <path class="map-zone" data-region="East & Northeast" fill="#cbd5e1"
+                              d="M256,146 L290,144 L298,124 L308,124 L310,142 L326,136 L354,116 L382,126 L374,148 L362,166 L358,192 L344,198 L336,182 L322,192 L314,172 L298,174 L296,196 L282,216 L262,238 L236,246 L226,238 L238,202 L248,176 Z" />
+
+                        <!-- WEST: GJ, MH, GA, DN -->
+                        <path class="map-zone" data-region="West" fill="#f1f5f9"
+                              d="M82,190 L114,196 L142,172 L134,210 L154,222 L194,228 L190,264 L164,282 L138,298 L124,296 L114,264 L96,248 L66,242 L56,220 L74,204 Z" />
+
+                        <!-- SOUTH: AP, TG, KA, KL, TN, PY + AN & LD -->
+                        <path class="map-zone" data-region="South" fill="#e2e8f0"
+                              d="M194,228 L208,246 L226,238 L236,246 L218,274 L196,306 L194,344 L178,382 L162,406 L148,382 L136,348 L124,296 L138,298 L164,282 L190,264 Z" />
+                        <!-- Lakshadweep & Andaman & Nicobar -->
+                        <circle class="map-zone" data-region="South" fill="#e2e8f0" cx="102" cy="368" r="6" />
+                        <path class="map-zone" data-region="South" fill="#e2e8f0" d="M318,326 L326,326 L328,376 L320,376 Z" />
+
+                        <!-- Zone Labels -->
+                        <text x="142" y="106" class="map-label" data-region-label="North">NORTH</text>
+                        <text x="142" y="119" class="map-sublabel" data-region-sub="North">71 &rarr; 109 (+38)</text>
+
+                        <text x="196" y="180" class="map-label active-label" data-region-label="Central">CENTRAL</text>
+                        <text x="196" y="193" class="map-sublabel active-label" data-region-sub="Central">120 &rarr; 181 (+61)</text>
+
+                        <text x="292" y="168" class="map-label" data-region-label="East & Northeast">EAST &amp; NE</text>
+                        <text x="292" y="181" class="map-sublabel" data-region-sub="East & Northeast">142 &rarr; 215 (+73)</text>
+
+                        <text x="122" y="246" class="map-label" data-region-label="West">WEST</text>
+                        <text x="122" y="259" class="map-sublabel" data-region-sub="West">78 &rarr; 117 (+39)</text>
+
+                        <text x="170" y="324" class="map-label" data-region-label="South">SOUTH</text>
+                        <text x="170" y="337" class="map-sublabel" data-region-sub="South">132 &rarr; 199 (+67)</text>
+                    </svg>
+                </div>
+
+                <div class="region-detail-box" id="region-detail-box"></div>
+            </div>
+
+            <div class="table-wrap" style="max-height: none;">
+                <table class="editorial-table" id="region-summary-table">
+                    <thead>
+                        <tr>
+                            <th>Division</th>
+                            <th class="num">Prev LS</th>
+                            <th class="num">New LS</th>
+                            <th class="num">+LS</th>
+                            <th class="num">RS Seats</th>
+                            <th class="num">Prev LS:1 RS</th>
+                            <th class="num">New LS:1 RS</th>
+                            <th class="num">Ratio Diff</th>
+                        </tr>
+                    </thead>
+                    <tbody id="region-summary-tbody"></tbody>
+                    <tfoot id="region-summary-tfoot"></tfoot>
+                </table>
+            </div>
+            <div class="table-caption">
+                <span>Click any map division or table row to inspect its states</span>
+                <span>RS = 233 elected Rajya Sabha seats (excl. 12 nominated)</span>
+            </div>
+        </article>
+
+        <!-- SECTION III -->
         <article class="content-section">
-            <h2>II. State-by-State Expansion</h2>
+            <h2>III. State-by-State Expansion</h2>
 
             <p>Because the expansion is proportional, the largest states still post the biggest absolute gains: Uttar Pradesh moves from 80 to 120 Lok Sabha seats (+40), Maharashtra from 48 to 72 (+24), West Bengal from 42 to 63 (+21), Bihar from 40 to 60 (+20), and Tamil Nadu from 39 to 59 (+20).</p>
 
@@ -63,9 +140,9 @@
             </div>
         </article>
 
-        <!-- SECTION III -->
+        <!-- SECTION IV -->
         <article class="content-section">
-            <h2>III. All 36 States &amp; Union Territories</h2>
+            <h2>IV. All 36 States &amp; Union Territories</h2>
 
             <p>Filter by state, UT, or regional driver (such as <code>NCR</code>, <code>MMR</code>, <code>Purvanchal</code>, or <code>Bengaluru</code>). Click any column header to sort, or click a row to open its district breakdown below.</p>
 
@@ -103,9 +180,9 @@
             </div>
         </article>
 
-        <!-- SECTION IV -->
+        <!-- SECTION V -->
         <article class="content-section" id="district-explorer-section">
-            <h2>IV. District-Level Breakdown (536 Units)</h2>
+            <h2>V. District-Level Breakdown (536 Units)</h2>
 
             <p>While state totals stay proportional to 1971, district shares inside each state shift to reflect 2011 population density. Select a state or Union Territory to inspect its district-wise Vidhan Sabha projections and Lok Sabha capacity.</p>
 
@@ -137,9 +214,9 @@
             </div>
         </article>
 
-        <!-- SECTION V -->
+        <!-- SECTION VI -->
         <article class="content-section">
-            <h2>V. Methodology &amp; Assumptions</h2>
+            <h2>VI. Methodology &amp; Assumptions</h2>
             <p>These numbers come from an analytical projection workbook built on 2011 Census baselines and current seat allocations. Key assumptions:</p>
 
             <div class="table-wrap" style="max-height: none;">
@@ -493,6 +570,138 @@
                 renderDistrictExplorer();
             });
 
+            // 5-Region Map & Lok Sabha : Rajya Sabha Ratio
+            const RS_SEATS = {
+                UP:31, MH:19, TN:18, BR:16, WB:16, KA:12, AP:11, GJ:11, MP:11,
+                OR:10, RJ:10, KL:9, PB:7, AS:7, TG:7, JH:6, CG:5, HR:5,
+                JK:4, DL:3, UK:3, HP:3, AR:1, GA:1, MN:1, ML:1, MZ:1,
+                NL:1, PY:1, SK:1, TR:1, AN:0, CH:0, DN:0, LA:0, LD:0
+            };
+
+            const REGIONS = [
+                { name: 'North', codes: ['JK','LA','HP','PB','CH','UK','HR','DL','RJ'] },
+                { name: 'Central', codes: ['UP','MP','CG'] },
+                { name: 'East & Northeast', codes: ['BR','JH','WB','OR','SK','AS','AR','NL','MN','MZ','TR','ML'] },
+                { name: 'West', codes: ['GJ','MH','GA','DN'] },
+                { name: 'South', codes: ['AP','TG','KA','KL','TN','PY','AN','LD'] }
+            ];
+
+            const statesByCode = Object.fromEntries(DATA.states.map(s => [s.code, s]));
+            const regionStats = REGIONS.map(r => {
+                const members = r.codes.map(c => statesByCode[c]).filter(Boolean);
+                const currLs = members.reduce((a, s) => a + s.curr_ls, 0);
+                const projLs = members.reduce((a, s) => a + s.proj_ls, 0);
+                const rs = r.codes.reduce((a, c) => a + (RS_SEATS[c] || 0), 0);
+                const prevRatio = currLs / rs;
+                const newRatio = projLs / rs;
+                return {
+                    name: r.name,
+                    stateNames: members.map(m => m.name),
+                    currLs,
+                    projLs,
+                    lsNet: projLs - currLs,
+                    rs,
+                    prevRatio,
+                    newRatio,
+                    ratioDiff: newRatio - prevRatio
+                };
+            });
+
+            let activeRegion = 'Central';
+            const mapEl = document.getElementById('india-region-map');
+            const detailBox = document.getElementById('region-detail-box');
+            const regionTbody = document.getElementById('region-summary-tbody');
+            const regionTfoot = document.getElementById('region-summary-tfoot');
+
+            function renderRegionSection() {
+                mapEl.querySelectorAll('.map-zone').forEach(z => {
+                    z.classList.toggle('active', z.dataset.region === activeRegion);
+                });
+                mapEl.querySelectorAll('[data-region-label]').forEach(l => {
+                    l.classList.toggle('active-label', l.dataset.regionLabel === activeRegion);
+                });
+                mapEl.querySelectorAll('[data-region-sub]').forEach(s => {
+                    s.classList.toggle('active-label', s.dataset.regionSub === activeRegion);
+                });
+
+                const r = regionStats.find(x => x.name === activeRegion);
+                if (r) {
+                    detailBox.innerHTML = `
+                        <h3>${escapeHtml(r.name)} Division (${r.stateNames.length} Entities)</h3>
+                        <div class="region-states-list">${escapeHtml(r.stateNames.join(', '))}</div>
+                        <div class="region-stat-grid">
+                            <div class="region-stat">
+                                <div class="region-stat-label">Lok Sabha Seats</div>
+                                <div class="region-stat-val">${r.currLs} &rarr; ${r.projLs}</div>
+                                <div class="region-stat-sub">+${r.lsNet} seats (+${((r.lsNet / r.currLs) * 100).toFixed(1)}%)</div>
+                            </div>
+                            <div class="region-stat">
+                                <div class="region-stat-label">Rajya Sabha Seats</div>
+                                <div class="region-stat-val">${r.rs}</div>
+                                <div class="region-stat-sub" style="color:#64748b;">Current elected</div>
+                            </div>
+                            <div class="region-stat">
+                                <div class="region-stat-label">Prev LS : 1 RS</div>
+                                <div class="region-stat-val">${r.prevRatio.toFixed(2)} : 1</div>
+                                <div class="region-stat-sub" style="color:#64748b;">Baseline ratio</div>
+                            </div>
+                            <div class="region-stat">
+                                <div class="region-stat-label">New LS : 1 RS</div>
+                                <div class="region-stat-val">${r.newRatio.toFixed(2)} : 1</div>
+                                <div class="region-stat-sub">+${r.ratioDiff.toFixed(2)} LS per 1 RS</div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                regionTbody.innerHTML = regionStats.map(item => `
+                    <tr class="clickable-row${item.name === activeRegion ? ' selected-row' : ''}" data-region="${escapeHtml(item.name)}">
+                        <td><strong>${escapeHtml(item.name)}</strong></td>
+                        <td class="num">${item.currLs}</td>
+                        <td class="num"><strong>${item.projLs}</strong></td>
+                        <td class="num gain-text">+${item.lsNet}</td>
+                        <td class="num">${item.rs}</td>
+                        <td class="num">${item.prevRatio.toFixed(2)}</td>
+                        <td class="num"><strong>${item.newRatio.toFixed(2)}</strong></td>
+                        <td class="num gain-text">+${item.ratioDiff.toFixed(2)}</td>
+                    </tr>
+                `).join('');
+
+                const totCurrLs = regionStats.reduce((a, x) => a + x.currLs, 0);
+                const totProjLs = regionStats.reduce((a, x) => a + x.projLs, 0);
+                const totRs = regionStats.reduce((a, x) => a + x.rs, 0);
+                const totPrevR = totCurrLs / totRs;
+                const totNewR = totProjLs / totRs;
+
+                regionTfoot.innerHTML = `
+                    <tr>
+                        <td>All-India Total</td>
+                        <td class="num">${totCurrLs}</td>
+                        <td class="num">${totProjLs}</td>
+                        <td class="num">+${totProjLs - totCurrLs}</td>
+                        <td class="num">${totRs}</td>
+                        <td class="num">${totPrevR.toFixed(2)}</td>
+                        <td class="num">${totNewR.toFixed(2)}</td>
+                        <td class="num">+${(totNewR - totPrevR).toFixed(2)}</td>
+                    </tr>
+                `;
+            }
+
+            mapEl.addEventListener('click', e => {
+                const zone = e.target.closest('.map-zone');
+                if (!zone) return;
+                activeRegion = zone.dataset.region;
+                renderRegionSection();
+            });
+
+            regionTbody.addEventListener('click', e => {
+                const tr = e.target.closest('tr[data-region]');
+                if (!tr) return;
+                activeRegion = tr.dataset.region;
+                renderRegionSection();
+            });
+
+            renderRegionSection();
             populateDistrictSelector();
             renderChart();
             renderStateTable();
