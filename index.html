@@ -68,7 +68,10 @@
         <div class="subscribe-box">
             <h3 class="subscribe-title">Stay Updated</h3>
             <p class="subscribe-desc">Get notified when new essays and interactive datasets are published.</p>
-            <iframe src="https://ppost1.substack.com/embed" width="480" height="320" style="border: 1px solid #EEE; background: white; width: 100%; max-width: 480px; display: block;" frameborder="0" scrolling="no" title="Subscribe to PPOST on Substack"></iframe>
+            <form class="subscribe-form" onsubmit="event.preventDefault(); const e = this.email.value.trim(); window.open('https://ppost1.substack.com/subscribe' + (e ? '?email=' + encodeURIComponent(e) : ''), '_blank', 'noopener,noreferrer');">
+                <input type="email" name="email" class="subscribe-input" placeholder="Enter your email address" aria-label="Email address" required>
+                <button type="submit" class="subscribe-btn">Subscribe</button>
+            </form>
         </div>
 
         <div class="sidebar-info">
