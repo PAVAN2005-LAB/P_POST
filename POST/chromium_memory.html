@@ -142,8 +142,8 @@
             <p>A lighter alternative to discarding. Frozen tabs retain their renderer process and DOM tree in memory but
                 halt all JavaScript execution, timers, and network requests. The Page Lifecycle API (<code>freeze</code>
                 and <code>resume</code> events) allows web pages to respond to this transition.</p>
-            <p>The limitation: a frozen tab still occupies its full memory footprint. Freezing saves CPU cycles, not
-                RAM.</p>
+            <p>The limitation: a frozen tab still occupies most of its memory footprint. Freezing saves CPU cycles, not
+                significant RAM (aside from minor V8 garbage collection and OS page-out).</p>
 
             <h3>Memory Saver Mode</h3>
             <p>Introduced in Chrome 108, Memory Saver automatically deactivates tabs that have been inactive for a
@@ -197,10 +197,7 @@
                     heuristics</strong> with behavioral signals.</p>
 
             <h3>Revisit Probability</h3>
-            <p>Not all background tabs are equal. A tab containing active documentation that a developer references
-                every 3 minutes has a high revisit probability. A tab opened from a search result 40 minutes ago, never
-                scrolled, has a near-zero revisit probability. A predictive system could assign each background tab a
-                <strong>revisit probability score</strong> based on:</p>
+            <p>Chrome already includes a <code>TabRanker</code> ML model inside <code>PerformanceManager</code> that predicts tab reactivation probability when choosing which tab to discard under memory pressure. Predictive memory orchestration goes a step further—moving from reactive discard ranking to proactive tiered compression <em>before</em> memory pressure hits, assigning each background tab a continuous <strong>revisit probability score</strong> based on:</p>
             <ul>
                 <li><strong>Recency:</strong> How recently was the tab last focused?</li>
                 <li><strong>Frequency:</strong> How often has the user switched to this tab?</li>
@@ -333,7 +330,7 @@
 
         <!-- SECTION VIII: Conclusion -->
         <div class="conclusion">
-            <h2>Final Conclusion</h2>
+            <h2>What Predictive Orchestration Must Prove</h2>
             <p>Predictive orchestration may ultimately prove too computationally expensive for practical deployment. It
                 is also possible that simpler heuristics outperform learning-based systems under real-world workloads.
                 The engineering constraints—JavaScript runtime serialization, WebSocket persistence, GPU context
