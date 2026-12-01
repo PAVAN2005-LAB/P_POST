@@ -1,0 +1,185 @@
+/* Minimalist Editorial Styles for Delimitation 2026 Post */
+
+.summary-line {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    color: #4a5568;
+    background: #f8f9fa;
+    border-left: 4px solid var(--primary-color);
+    padding: 1rem 1.25rem;
+    margin: 2rem 0;
+    line-height: 1.65;
+}
+
+.controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+    justify-content: space-between;
+    margin: 1.5rem 0 1rem 0;
+    font-family: 'Inter', sans-serif;
+}
+
+.tab-group {
+    display: flex;
+    gap: 0.25rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.tab-btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.45rem 0.75rem;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: #64748b;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.tab-btn:hover {
+    color: var(--text-color);
+}
+
+.tab-btn.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+}
+
+.inline-input,
+.inline-select {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    background: #ffffff;
+    color: var(--text-color);
+    outline: none;
+}
+
+.inline-input:focus,
+.inline-select:focus {
+    border-color: var(--primary-color);
+}
+
+.inline-input {
+    min-width: 210px;
+}
+
+.inline-select {
+    min-width: 240px;
+    font-weight: 500;
+}
+
+.chart-box {
+    position: relative;
+    width: 100%;
+    height: 430px;
+    margin: 1.5rem 0 2.5rem 0;
+}
+
+.chart-box.tall {
+    height: 780px;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    max-height: 480px;
+    overflow-y: auto;
+    border-top: 2px solid #ddd;
+    border-bottom: 2px solid #ddd;
+    margin: 1rem 0 0.5rem 0;
+}
+
+.editorial-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    text-align: left;
+}
+
+.editorial-table thead th {
+    position: sticky;
+    top: 0;
+    background: #f8f9fa;
+    color: #111111;
+    font-weight: 600;
+    padding: 0.65rem 0.6rem;
+    border-bottom: 2px solid #ddd;
+    white-space: nowrap;
+    z-index: 2;
+}
+
+.editorial-table thead th.sortable {
+    cursor: pointer;
+    user-select: none;
+}
+
+.editorial-table thead th.sortable:hover {
+    color: var(--primary-color);
+}
+
+.editorial-table tbody td {
+    padding: 0.6rem;
+    border-bottom: 1px solid #eee;
+    color: #333333;
+    vertical-align: top;
+}
+
+.editorial-table tbody tr.clickable-row {
+    cursor: pointer;
+}
+
+.editorial-table tbody tr.clickable-row:hover {
+    background-color: #fafafa;
+}
+
+.editorial-table tbody tr.selected-row {
+    background-color: #fef2f2;
+}
+
+.editorial-table tfoot td {
+    padding: 0.65rem 0.6rem;
+    background: #f8f9fa;
+    font-weight: 600;
+    color: #111111;
+    border-top: 2px solid #ddd;
+}
+
+.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.gain-text {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.table-caption {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    color: #718096;
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.state-note {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    color: #4a5568;
+    background: #f8f9fa;
+    padding: 0.75rem 1rem;
+    border-left: 3px solid var(--primary-color);
+    margin: 1rem 0;
+    line-height: 1.5;
+}

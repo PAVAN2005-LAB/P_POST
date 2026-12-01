@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>India's 2026 Delimitation Projections: 543 to 821 Lok Sabha Seats | PPOST</title>
+    <meta name="description" content="State-by-state and district-by-district seat projections under India's 2026 Delimitation framework across 36 States/UTs and 536 district units.">
+    <meta name="author" content="Pavan">
+    <link rel="stylesheet" href="../CSS/global.css">
+    <link rel="stylesheet" href="../CSS/india_lag.css">
+    <link rel="stylesheet" href="../CSS/delimitation_2026.css">
+    <script src="../COMPONENTS/components.js"></script>
+    <script src="../DATA/delimitation_2026.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+
+    <script>renderHeader('../');</script>
+
+    <main class="container">
+        <header>
+            <h1>India's 2026 Delimitation Projections: 543 to 821 Lok Sabha Seats</h1>
+            <p class="meta">A state-by-state and district-by-district look at how India's parliament and state assemblies could expand under the 2026 Delimitation framework—without altering inter-state seat shares until 2051.</p>
+        </header>
+
+        <!-- SECTION I -->
+        <article class="content-section">
+            <h2>I. Why This Delimitation Is Different</h2>
+
+            <p>For decades, the core political deadlock around delimitation in India has been straightforward: if you redraw Lok Sabha seats purely by current population, states that controlled population growth—mostly in the south—lose representation, while northern states gain it.</p>
+
+            <p>The projections modeled on the <strong>Constitution (132nd Amendment) Bill, 2026</strong> and the <strong>Delimitation (Second) Bill, 2026</strong> sidestep that conflict by separating two questions that used to be tied together:</p>
+
+            <div class="summary-line">
+                <strong>1. Between States:</strong> Relative Lok Sabha shares remain frozen at 1971 Census ratios until 2051. Instead of redistributing existing seats, every state and UT expands uniformly by ~50% (raising the Lok Sabha ceiling from 550 to 850, and state assembly ceilings from 500 to 650).<br><br>
+                <strong>2. Within States:</strong> District and constituency boundaries are redrawn using <strong>2011 Census</strong> population baselines (~121.09 crore nationally). Rapidly growing urban districts—NCR, Mumbai Metropolitan Region, Bengaluru, Hyderabad, Chennai, Pune, Ahmedabad, Surat, and Jaipur—absorb the bulk of the new seats.
+            </div>
+
+            <p>Across the 36 state and Union Territory schedules compiled here, total Lok Sabha strength rises from <strong>543 to 821 seats</strong> (+278 seats, or +51.2% due to upward rounding of fractional 1.5x allocations; macro estimates put it around ~824). Across the 31 legislatures with Assemblies, Vidhan Sabha seats rise from <strong>4,123 to 6,188</strong> (+2,065 seats, +50.1%), also creating headroom for the 33% Women's Reservation rollout.</p>
+        </article>
+
+        <!-- SECTION II -->
+        <article class="content-section">
+            <h2>II. State-by-State Expansion</h2>
+
+            <p>Because the expansion is proportional, the largest states still post the biggest absolute gains: Uttar Pradesh moves from 80 to 120 Lok Sabha seats (+40), Maharashtra from 48 to 72 (+24), West Bengal from 42 to 63 (+21), Bihar from 40 to 60 (+20), and Tamil Nadu from 39 to 59 (+20).</p>
+
+            <div class="controls-row">
+                <div class="tab-group" id="chart-chamber-tabs">
+                    <button type="button" class="tab-btn active" data-chamber="ls">Lok Sabha</button>
+                    <button type="button" class="tab-btn" data-chamber="vs">Vidhan Sabha</button>
+                </div>
+                <div class="tab-group" id="chart-scope-tabs">
+                    <button type="button" class="tab-btn active" data-scope="top15">Top 15</button>
+                    <button type="button" class="tab-btn" data-scope="all">All 36</button>
+                </div>
+            </div>
+
+            <div class="chart-box" id="main-chart-wrapper">
+                <canvas id="seatComparisonChart"></canvas>
+            </div>
+        </article>
+
+        <!-- SECTION III -->
+        <article class="content-section">
+            <h2>III. All 36 States &amp; Union Territories</h2>
+
+            <p>Filter by state, UT, or regional driver (such as <code>NCR</code>, <code>MMR</code>, <code>Purvanchal</code>, or <code>Bengaluru</code>). Click any column header to sort, or click a row to open its district breakdown below.</p>
+
+            <div class="controls-row">
+                <div class="tab-group" id="category-tabs">
+                    <button type="button" class="tab-btn active" data-cat="ALL">All (36)</button>
+                    <button type="button" class="tab-btn" data-cat="State">States (28)</button>
+                    <button type="button" class="tab-btn" data-cat="Union Territory">UTs (8)</button>
+                </div>
+                <input type="search" id="state-search" class="inline-input" placeholder="Search state, code, or driver..." aria-label="Filter states">
+            </div>
+
+            <div class="table-wrap">
+                <table class="editorial-table" id="state-overview-table">
+                    <thead>
+                        <tr>
+                            <th class="sortable" data-sort="name">State / UT</th>
+                            <th class="sortable num" data-sort="population_cr">Pop (Cr)</th>
+                            <th class="sortable num" data-sort="curr_ls">Curr LS</th>
+                            <th class="sortable num" data-sort="proj_ls">Proj LS</th>
+                            <th class="sortable num" data-sort="ls_net">+LS</th>
+                            <th class="sortable num" data-sort="curr_vs">Curr VS</th>
+                            <th class="sortable num" data-sort="proj_vs">Proj VS</th>
+                            <th class="sortable num" data-sort="vs_net">+VS</th>
+                            <th>Key Drivers</th>
+                        </tr>
+                    </thead>
+                    <tbody id="state-overview-tbody"></tbody>
+                    <tfoot id="state-overview-tfoot"></tfoot>
+                </table>
+            </div>
+            <div class="table-caption">
+                <span id="state-table-count">Showing 36 of 36 entities</span>
+                <span>Click any row to view its districts</span>
+            </div>
+        </article>
+
+        <!-- SECTION IV -->
+        <article class="content-section" id="district-explorer-section">
+            <h2>IV. District-Level Breakdown (536 Units)</h2>
+
+            <p>While state totals stay proportional to 1971, district shares inside each state shift to reflect 2011 population density. Select a state or Union Territory to inspect its district-wise Vidhan Sabha projections and Lok Sabha capacity.</p>
+
+            <div class="controls-row">
+                <select id="district-state-select" class="inline-select" aria-label="Select State or Union Territory"></select>
+                <input type="search" id="district-search" class="inline-input" placeholder="Filter district or region..." aria-label="Search district or region">
+            </div>
+
+            <div id="district-state-note" class="state-note"></div>
+
+            <div class="table-wrap">
+                <table class="editorial-table" id="district-table">
+                    <thead>
+                        <tr>
+                            <th>District / Cluster</th>
+                            <th>Region</th>
+                            <th class="num">Curr VS</th>
+                            <th class="num">Proj VS</th>
+                            <th>Lok Sabha Capacity</th>
+                        </tr>
+                    </thead>
+                    <tbody id="district-tbody"></tbody>
+                    <tfoot id="district-tfoot"></tfoot>
+                </table>
+            </div>
+            <div class="table-caption">
+                <span id="district-table-count"></span>
+                <span id="district-total-summary"></span>
+            </div>
+        </article>
+
+        <!-- SECTION V -->
+        <article class="content-section">
+            <h2>V. Methodology &amp; Assumptions</h2>
+            <p>These numbers come from an analytical projection workbook built on 2011 Census baselines and current seat allocations. Key assumptions:</p>
+
+            <div class="table-wrap" style="max-height: none;">
+                <table class="editorial-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 30%;">Parameter</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody id="methodology-tbody"></tbody>
+                </table>
+            </div>
+        </article>
+
+        <!-- CONCLUSION -->
+        <div class="conclusion">
+            <h2>Final Conclusion</h2>
+            <p>Expansion to ~821 Lok Sabha and ~6,188 Vidhan Sabha seats solves an old federal problem with a simple trade-off: protect state-level power balances until 2051, while letting fast-growing cities and districts finally catch up inside their own states.</p>
+            <p>These are unofficial planning projections based on 2011 Census data. Actual constituency boundaries and final seat counts will only be settled once the statutory Delimitation Commission issues its orders.</p>
+        </div>
+
+        <div class="ref-box">
+            <h3>References</h3>
+            <p>All-India State &amp; District-Wise Seat Projections (2026 Delimitation Estimates) — 38-sheet workbook covering 36 States/UTs and 536 district units.</p>
+            <p>Baseline framework: Constitution (132nd Amendment) Bill, 2026 &amp; Delimitation (Second) Bill, 2026 (2011 Census intra-state baselines; 1971 inter-state shares protected until 2051).</p>
+        </div>
+
+    </main>
+
+    <script>renderFooter();</script>
+
+    <script>
+        (function () {
+            const DATA = window.DELIMITATION_DATA;
+            if (!DATA) return;
+
+            const els = {
+                chartChamberTabs: document.getElementById('chart-chamber-tabs'),
+                chartScopeTabs: document.getElementById('chart-scope-tabs'),
+                mainChartWrapper: document.getElementById('main-chart-wrapper'),
+                chartCanvas: document.getElementById('seatComparisonChart'),
+                categoryTabs: document.getElementById('category-tabs'),
+                stateSearch: document.getElementById('state-search'),
+                stateTbody: document.getElementById('state-overview-tbody'),
+                stateTfoot: document.getElementById('state-overview-tfoot'),
+                stateCount: document.getElementById('state-table-count'),
+                stateTableHead: document.querySelector('#state-overview-table thead'),
+                districtSelect: document.getElementById('district-state-select'),
+                districtSearch: document.getElementById('district-search'),
+                districtNote: document.getElementById('district-state-note'),
+                districtTbody: document.getElementById('district-tbody'),
+                districtTfoot: document.getElementById('district-tfoot'),
+                districtCount: document.getElementById('district-table-count'),
+                districtTotalSummary: document.getElementById('district-total-summary'),
+                methodologyTbody: document.getElementById('methodology-tbody')
+            };
+
+            const state = {
+                chamber: 'ls',
+                chartScope: 'top15',
+                category: 'ALL',
+                stateQuery: '',
+                sortKey: 'proj_ls',
+                sortDir: 'desc',
+                selectedCode: 'UP',
+                districtQuery: ''
+            };
+
+            let chartInstance = null;
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function setActiveTab(container, attr, value) {
+                container.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset[attr] === value);
+                });
+            }
+
+            function renderChart() {
+                if (typeof Chart === 'undefined') return;
+
+                const isLS = state.chamber === 'ls';
+                let rows = DATA.states.slice();
+                if (!isLS) rows = rows.filter(r => r.curr_vs !== null);
+
+                rows.sort((a, b) => isLS ? (b.proj_ls - a.proj_ls) : (b.proj_vs - a.proj_vs));
+                if (state.chartScope === 'top15') {
+                    rows = rows.slice(0, 15);
+                    els.mainChartWrapper.classList.remove('tall');
+                } else {
+                    els.mainChartWrapper.classList.add('tall');
+                }
+
+                if (chartInstance) chartInstance.destroy();
+
+                chartInstance = new Chart(els.chartCanvas, {
+                    type: 'bar',
+                    data: {
+                        labels: rows.map(r => r.name),
+                        datasets: [
+                            {
+                                label: isLS ? 'Current LS' : 'Current VS',
+                                data: rows.map(r => isLS ? r.curr_ls : r.curr_vs),
+                                backgroundColor: '#cbd5e1'
+                            },
+                            {
+                                label: isLS ? 'Projected 2026 LS' : 'Projected 2026 VS',
+                                data: rows.map(r => isLS ? r.proj_ls : r.proj_vs),
+                                backgroundColor: '#d90429'
+                            }
+                        ]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                                labels: { font: { family: 'Inter, sans-serif', size: 12 } }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    afterBody: function (items) {
+                                        const r = rows[items[0].dataIndex];
+                                        return `Net gain: +${isLS ? r.ls_net : r.vs_net} seats`;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                grid: { color: '#f1f5f9' },
+                                ticks: { font: { family: 'Inter, sans-serif', size: 11 } }
+                            },
+                            y: {
+                                grid: { display: false },
+                                ticks: { font: { family: 'Inter, sans-serif', size: 11 } }
+                            }
+                        }
+                    }
+                });
+            }
+
+            function getFilteredSortedStates() {
+                const q = state.stateQuery.trim().toLowerCase();
+                let list = DATA.states.filter(s => {
+                    if (state.category !== 'ALL' && s.category !== state.category) return false;
+                    if (!q) return true;
+                    return (
+                        s.name.toLowerCase().includes(q) ||
+                        s.code.toLowerCase().includes(q) ||
+                        s.highlights.toLowerCase().includes(q)
+                    );
+                });
+
+                const key = state.sortKey;
+                const dir = state.sortDir === 'asc' ? 1 : -1;
+                list.sort((a, b) => {
+                    let va = a[key];
+                    let vb = b[key];
+                    if (va === null || va === undefined) va = -1;
+                    if (vb === null || vb === undefined) vb = -1;
+                    if (typeof va === 'string') return va.localeCompare(vb) * dir;
+                    return (va - vb) * dir;
+                });
+                return list;
+            }
+
+            function renderStateTable() {
+                const list = getFilteredSortedStates();
+                els.stateTbody.innerHTML = list.map(s => {
+                    const selectedClass = s.code === state.selectedCode ? ' selected-row' : '';
+                    const vsCurr = s.curr_vs !== null ? s.curr_vs : 'N/A';
+                    const vsProj = s.proj_vs !== null ? s.proj_vs : 'N/A';
+                    const vsGain = s.curr_vs === null ? 'N/A' : `+${s.vs_net}`;
+
+                    return `
+                        <tr class="clickable-row${selectedClass}" data-code="${escapeHtml(s.code)}">
+                            <td><strong>${escapeHtml(s.name)}</strong></td>
+                            <td class="num">${s.population_cr.toFixed(2)}</td>
+                            <td class="num">${s.curr_ls}</td>
+                            <td class="num"><strong>${s.proj_ls}</strong></td>
+                            <td class="num gain-text">+${s.ls_net}</td>
+                            <td class="num">${vsCurr}</td>
+                            <td class="num"><strong>${vsProj}</strong></td>
+                            <td class="num gain-text">${vsGain}</td>
+                            <td style="min-width:210px;">${escapeHtml(s.highlights)}</td>
+                        </tr>
+                    `;
+                }).join('');
+
+                const totPop = list.reduce((acc, s) => acc + s.population_cr, 0);
+                const totCurrLs = list.reduce((acc, s) => acc + s.curr_ls, 0);
+                const totProjLs = list.reduce((acc, s) => acc + s.proj_ls, 0);
+                const totLsNet = list.reduce((acc, s) => acc + s.ls_net, 0);
+                const totCurrVs = list.reduce((acc, s) => acc + (s.curr_vs || 0), 0);
+                const totProjVs = list.reduce((acc, s) => acc + (s.proj_vs || 0), 0);
+                const totVsNet = list.reduce((acc, s) => acc + s.vs_net, 0);
+
+                els.stateTfoot.innerHTML = `
+                    <tr>
+                        <td>Total (${list.length})</td>
+                        <td class="num">${totPop.toFixed(2)}</td>
+                        <td class="num">${totCurrLs}</td>
+                        <td class="num">${totProjLs}</td>
+                        <td class="num">+${totLsNet}</td>
+                        <td class="num">${totCurrVs.toLocaleString()}</td>
+                        <td class="num">${totProjVs.toLocaleString()}</td>
+                        <td class="num">+${totVsNet.toLocaleString()}</td>
+                        <td></td>
+                    </tr>
+                `;
+
+                els.stateCount.textContent = `Showing ${list.length} of ${DATA.states.length} entities`;
+            }
+
+            function populateDistrictSelector() {
+                els.districtSelect.innerHTML = DATA.states.map(s => {
+                    return `<option value="${escapeHtml(s.code)}">${escapeHtml(s.name)} (${escapeHtml(s.code)})</option>`;
+                }).join('');
+                els.districtSelect.value = state.selectedCode;
+            }
+
+            function renderDistrictExplorer() {
+                const dData = DATA.districts[state.selectedCode];
+                if (!dData) return;
+
+                els.districtSelect.value = state.selectedCode;
+                els.districtNote.innerHTML = `<strong>${escapeHtml(dData.title)}</strong><br>${escapeHtml(dData.note)}`;
+
+                const q = state.districtQuery.trim().toLowerCase();
+                const filtered = dData.districts.filter(d => {
+                    if (!q) return true;
+                    return (
+                        d.district.toLowerCase().includes(q) ||
+                        d.region.toLowerCase().includes(q) ||
+                        d.ls_cap.toLowerCase().includes(q)
+                    );
+                });
+
+                els.districtTbody.innerHTML = filtered.map(d => `
+                    <tr>
+                        <td><strong>${escapeHtml(d.district)}</strong></td>
+                        <td>${escapeHtml(d.region)}</td>
+                        <td class="num">${escapeHtml(d.curr_vs)}</td>
+                        <td class="num"><strong>${escapeHtml(d.proj_vs)}</strong></td>
+                        <td>${escapeHtml(d.ls_cap)}</td>
+                    </tr>
+                `).join('');
+
+                if (dData.total) {
+                    els.districtTfoot.innerHTML = `
+                        <tr>
+                            <td>${escapeHtml(dData.total.label)}</td>
+                            <td>${escapeHtml(dData.total.units)}</td>
+                            <td class="num"></td>
+                            <td class="num">${escapeHtml(dData.total.proj_vs)}</td>
+                            <td>${escapeHtml(dData.total.ls_cap)}</td>
+                        </tr>
+                    `;
+                    els.districtTotalSummary.textContent = `${dData.total.units} • ${dData.total.ls_cap}`;
+                } else {
+                    els.districtTfoot.innerHTML = '';
+                    els.districtTotalSummary.textContent = '';
+                }
+
+                els.districtCount.textContent = `Showing ${filtered.length} of ${dData.districts.length} district units`;
+            }
+
+            function renderMethodology() {
+                els.methodologyTbody.innerHTML = DATA.methodology.map(m => `
+                    <tr>
+                        <td><strong>${escapeHtml(m.parameter)}</strong></td>
+                        <td>${escapeHtml(m.details)}</td>
+                    </tr>
+                `).join('');
+            }
+
+            els.chartChamberTabs.addEventListener('click', e => {
+                const btn = e.target.closest('.tab-btn');
+                if (!btn) return;
+                state.chamber = btn.dataset.chamber;
+                setActiveTab(els.chartChamberTabs, 'chamber', state.chamber);
+                renderChart();
+            });
+
+            els.chartScopeTabs.addEventListener('click', e => {
+                const btn = e.target.closest('.tab-btn');
+                if (!btn) return;
+                state.chartScope = btn.dataset.scope;
+                setActiveTab(els.chartScopeTabs, 'scope', state.chartScope);
+                renderChart();
+            });
+
+            els.categoryTabs.addEventListener('click', e => {
+                const btn = e.target.closest('.tab-btn');
+                if (!btn) return;
+                state.category = btn.dataset.cat;
+                setActiveTab(els.categoryTabs, 'cat', state.category);
+                renderStateTable();
+            });
+
+            els.stateSearch.addEventListener('input', e => {
+                state.stateQuery = e.target.value;
+                renderStateTable();
+            });
+
+            els.stateTableHead.addEventListener('click', e => {
+                const th = e.target.closest('th.sortable');
+                if (!th) return;
+                const key = th.dataset.sort;
+                if (state.sortKey === key) {
+                    state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+                } else {
+                    state.sortKey = key;
+                    state.sortDir = key === 'name' ? 'asc' : 'desc';
+                }
+                renderStateTable();
+            });
+
+            els.stateTbody.addEventListener('click', e => {
+                const tr = e.target.closest('tr[data-code]');
+                if (!tr) return;
+                state.selectedCode = tr.dataset.code;
+                state.districtQuery = '';
+                els.districtSearch.value = '';
+                renderStateTable();
+                renderDistrictExplorer();
+                document.getElementById('district-explorer-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+
+            els.districtSelect.addEventListener('change', e => {
+                state.selectedCode = e.target.value;
+                state.districtQuery = '';
+                els.districtSearch.value = '';
+                renderStateTable();
+                renderDistrictExplorer();
+            });
+
+            els.districtSearch.addEventListener('input', e => {
+                state.districtQuery = e.target.value;
+                renderDistrictExplorer();
+            });
+
+            populateDistrictSelector();
+            renderChart();
+            renderStateTable();
+            renderDistrictExplorer();
+            renderMethodology();
+        })();
+    </script>
+
+</body>
+
+</html>
