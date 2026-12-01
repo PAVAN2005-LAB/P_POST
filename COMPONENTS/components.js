@@ -15,6 +15,7 @@ function renderHeader(basePath) {
         </a>
         <div class="nav-links">
             <a href="${basePath}index.html" class="nav-link">Home</a>
+            <a href="${basePath}about.html" class="nav-link">About</a>
             <a href="${basePath}contact.html" class="nav-link">Contact</a>
             <a href="${basePath}privacy.html" class="nav-link">Privacy</a>
         </div>
