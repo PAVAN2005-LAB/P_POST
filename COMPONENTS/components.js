@@ -61,7 +61,7 @@ function renderFooter() {
     insertHtmlAtScript(`
     <footer>
         ${postNav}
-        &copy; 2026 PPOST. All rights reserved. &middot; <a href="https://ppost1.substack.com" target="_blank" rel="noopener noreferrer">Subscribe</a> &middot; <a href="${basePath}feed.xml">RSS</a>
+        &copy; 2026 PPOST. All rights reserved. &middot; <a href="https://ppost1.substack.com" target="_blank" rel="noopener noreferrer">Subscribe</a>
     </footer>
     `);
 }
