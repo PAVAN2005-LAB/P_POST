@@ -160,10 +160,10 @@
         document.addEventListener('DOMContentLoaded', function() {
             const labels = ['Q3 2024', 'Q4 2024', 'Q1 2025', 'Q2 2025', 'Q3 2025', 'Q4 2025'];
             const colors = {
-                India: { border: '#dc3545', bg: 'rgba(220, 53, 69, 0.1)' },
-                Germany: { border: '#007bff', bg: 'rgba(0, 123, 255, 0.1)' },
-                Japan: { border: '#6f42c1', bg: 'rgba(111, 66, 193, 0.1)' },
-                China: { border: '#28a745', bg: 'rgba(40, 167, 69, 0.1)' }
+                India: { border: '#d90429', bg: 'rgba(217, 4, 41, 0.08)' },
+                Germany: { border: '#1e293b', bg: 'rgba(30, 41, 59, 0.06)' },
+                Japan: { border: '#64748b', bg: 'rgba(100, 116, 139, 0.06)' },
+                China: { border: '#94a3b8', bg: 'rgba(148, 163, 184, 0.06)' }
             };
 
             const fontConfig = { family: "'Inter', sans-serif" };
@@ -171,14 +171,14 @@
             function createChartConfig(titleText, yAxisText, datasets, isFill = false, useLogScale = false) {
                 return {
                     type: 'line',
-                    data: { labels, datasets: datasets.map(ds => ({ ...ds, fill: isFill })) },
+                    data: { labels, datasets: datasets.map(ds => ({ ...ds, fill: isFill, tension: 0.15, borderWidth: ds.label === 'India' ? 2.5 : 2 })) },
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
                         plugins: {
-                            title: { display: true, text: titleText, font: { size: 16, family: fontConfig.family }, padding: 20 },
-                            legend: { position: 'bottom', labels: { font: fontConfig, usePointStyle: true, padding: 20 } },
-                            tooltip: { mode: 'index', intersect: false, backgroundColor: 'rgba(0,0,0,0.8)', titleFont: fontConfig, bodyFont: fontConfig }
+                            title: { display: true, text: titleText, font: { size: 15, family: fontConfig.family, weight: '700' }, color: '#111111', padding: 16 },
+                            legend: { position: 'bottom', labels: { font: fontConfig, usePointStyle: true, padding: 18 } },
+                            tooltip: { mode: 'index', intersect: false, cornerRadius: 0, backgroundColor: '#111111', titleFont: fontConfig, bodyFont: fontConfig }
                         },
                         scales: {
                             y: { 

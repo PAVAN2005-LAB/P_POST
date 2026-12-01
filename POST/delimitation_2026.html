@@ -358,6 +358,12 @@ flowchart LR
                                 labels: { font: { family: 'Inter, sans-serif', size: 12 } }
                             },
                             tooltip: {
+                                cornerRadius: 0,
+                                backgroundColor: '#111111'
+                            },
+                            tooltip: {
+                                cornerRadius: 0,
+                                backgroundColor: '#111111',
                                 callbacks: {
                                     afterBody: function (items) {
                                         const r = rows[items[0].dataIndex];
@@ -732,6 +738,10 @@ flowchart LR
                             legend: {
                                 position: 'top',
                                 labels: { font: { family: 'Inter, sans-serif', size: 12 } }
+                            },
+                            tooltip: {
+                                cornerRadius: 0,
+                                backgroundColor: '#111111'
                             }
                         },
                         scales: {

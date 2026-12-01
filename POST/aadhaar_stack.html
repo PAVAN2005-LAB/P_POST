@@ -53,23 +53,23 @@
             </div>
 
             <h3>Authentication Flow (System Design)</h3>
-            <div class="mermaid" style="margin: 2rem 0; background: #fff; padding: 2rem; border-radius: 0; border: 1px solid #e2e8f0; min-height: 500px; overflow-x: auto;">
-%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '16px'}, 'flowchart': {'useMaxWidth': false, 'htmlLabels': true}}}%%
+            <div class="mermaid" style="margin: 2rem 0; background: #fff; padding: 1.5rem; border-radius: 0; border: 1px solid #e2e8f0; overflow-x: auto;">
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '15px'}, 'flowchart': {'useMaxWidth': true, 'htmlLabels': true}}}%%
 graph TD
-    A["📱 User Device"] -->|"OTP / Biometric"| B["🏦 AUA — Bank / Telecom"]
-    B -->|"Encrypted Request"| C["🔐 ASA — Licensed Intermediary"]
-    C -->|"Secure Leased Line"| D["🗄️ UIDAI CIDR — 1.4 Billion Records"]
+    A["User Device"] -->|"OTP / Biometric"| B["AUA — Bank / Telecom"]
+    B -->|"Encrypted Request"| C["ASA — Licensed Intermediary"]
+    C -->|"Secure Leased Line"| D["UIDAI CIDR — 1.4 Billion Records"]
     D -->|"Yes / No Response"| C
     C -->|"Auth Response"| B
     B -->|"Verified Result"| A
-    D --- E["💾 Aadhaar Data Vault — Tokenized Storage"]
-    D --- F["🔑 HSM — FIPS 140-2 Level 3"]
-    style A fill:#fff,stroke:#d90429,stroke-width:2px,font-size:14px
-    style B fill:#fef2f2,stroke:#d90429,stroke-width:2px,font-size:14px
-    style C fill:#fef2f2,stroke:#d90429,stroke-width:2px,font-size:14px
-    style D fill:#d90429,stroke:#d90429,color:#fff,stroke-width:2px,font-size:14px
-    style E fill:#f8fafc,stroke:#718096,stroke-width:1px,font-size:13px
-    style F fill:#f8fafc,stroke:#718096,stroke-width:1px,font-size:13px
+    D --- E["Aadhaar Data Vault — Tokenized Storage"]
+    D --- F["HSM — FIPS 140-2 Level 3"]
+    style A fill:#fff,stroke:#d90429,stroke-width:1.5px
+    style B fill:#fef2f2,stroke:#d90429,stroke-width:1.5px
+    style C fill:#fef2f2,stroke:#d90429,stroke-width:1.5px
+    style D fill:#d90429,stroke:#d90429,color:#fff,stroke-width:2px
+    style E fill:#f8fafc,stroke:#64748b,stroke-width:1px
+    style F fill:#f8fafc,stroke:#64748b,stroke-width:1px
             </div>
 
             <p>When you enter an OTP for Aadhaar verification, the request flows: <strong>Your Device → AUA → ASA → CIDR → ASA → AUA → Response</strong>. The entire round-trip completes in seconds. The CIDR never exposes raw data—it returns only a <strong>Yes/No</strong> authentication response.</p>
@@ -137,26 +137,26 @@ graph TD
             <h3>The Architecture</h3>
             <p>DigiLocker uses a <strong>microservices-based architecture</strong> with a decentralized data exchange model:</p>
 
-            <div class="mermaid" style="margin: 2rem 0; background: #fff; padding: 2rem; border-radius: 0; border: 1px solid #e2e8f0; min-height: 450px; overflow-x: auto;">
+            <div class="mermaid" style="margin: 2rem 0; background: #fff; padding: 1.5rem; border-radius: 0; border: 1px solid #e2e8f0; overflow-x: auto;">
 graph TD
-    A["👤 Citizen"] -->|"Aadhaar OTP"| B["📱 DigiLocker App"]
-    B -->|"OAuth 2.0"| C["🔗 API Setu\n(Middleware)"]
-    C -->|"Fetch Request"| D["🏛️ Issuer\n(Transport Dept)"]
-    C -->|"Fetch Request"| E["🏛️ Issuer\n(Education Board)"]
-    C -->|"Fetch Request"| F["🏛️ Issuer\n(Tax / PAN)"]
+    A["Citizen"] -->|"Aadhaar OTP"| B["DigiLocker App"]
+    B -->|"OAuth 2.0"| C["API Setu\n(Middleware)"]
+    C -->|"Fetch Request"| D["Issuer\n(Transport Dept)"]
+    C -->|"Fetch Request"| E["Issuer\n(Education Board)"]
+    C -->|"Fetch Request"| F["Issuer\n(Tax / PAN)"]
     D -->|"Digitally Signed Doc"| C
     E -->|"Digitally Signed Doc"| C
     F -->|"Digitally Signed Doc"| C
     C -->|"URI + Doc"| B
-    B -->|"Share via URI"| G["🏢 Requester\n(Bank / Employer)"]
+    B -->|"Share via URI"| G["Requester\n(Bank / Employer)"]
     G -->|"Verify URI"| C
-    style A fill:#fff,stroke:#d90429,stroke-width:2px
-    style B fill:#fef2f2,stroke:#d90429,stroke-width:2px
+    style A fill:#fff,stroke:#d90429,stroke-width:1.5px
+    style B fill:#fef2f2,stroke:#d90429,stroke-width:1.5px
     style C fill:#d90429,stroke:#d90429,color:#fff,stroke-width:2px
-    style D fill:#f8fafc,stroke:#718096,stroke-width:1px
-    style E fill:#f8fafc,stroke:#718096,stroke-width:1px
-    style F fill:#f8fafc,stroke:#718096,stroke-width:1px
-    style G fill:#fef2f2,stroke:#d90429,stroke-width:2px
+    style D fill:#f8fafc,stroke:#64748b,stroke-width:1px
+    style E fill:#f8fafc,stroke:#64748b,stroke-width:1px
+    style F fill:#f8fafc,stroke:#64748b,stroke-width:1px
+    style G fill:#fef2f2,stroke:#d90429,stroke-width:1.5px
             </div>
 
             <ul>
