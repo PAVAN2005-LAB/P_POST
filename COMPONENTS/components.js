@@ -1,5 +1,14 @@
+function insertHtmlAtScript(html) {
+    const script = document.currentScript;
+    if (script && script.parentNode) {
+        script.insertAdjacentHTML('afterend', html);
+    } else if (document.body) {
+        document.body.insertAdjacentHTML('beforeend', html);
+    }
+}
+
 function renderHeader(basePath) {
-    document.write(`
+    insertHtmlAtScript(`
     <nav class="navbar">
         <a href="${basePath}index.html" class="brand">
             <img src="${basePath}IMAGE/PPOST__1_-removebg-preview.png" alt="PPOST Logo">
@@ -25,6 +34,7 @@ const PPOST_LIST = [
 function renderFooter() {
     const path = window.location.pathname.toLowerCase();
     const isPost = path.includes('/post/');
+    const basePath = isPost ? '../' : './';
     let postNav = '';
 
     if (isPost) {
@@ -48,10 +58,10 @@ function renderFooter() {
         `;
     }
 
-    document.write(`
+    insertHtmlAtScript(`
     <footer>
         ${postNav}
-        &copy; 2026 PPOST. All rights reserved.
+        &copy; 2026 PPOST. All rights reserved. &middot; <a href="${basePath}feed.xml">RSS</a>
     </footer>
     `);
 }
