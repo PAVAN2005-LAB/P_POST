@@ -87,6 +87,43 @@ footer {
     text-align: left;
 }
 
+.back-posts-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.copy-link-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: 'Lora', Georgia, serif;
+    font-size: 1rem;
+    color: var(--primary-color);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: rgba(217, 4, 41, 0.3);
+    transition: text-decoration-color 0.2s ease;
+}
+
+.copy-link-btn:hover {
+    text-decoration-color: var(--primary-color);
+}
+
+.reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: var(--primary-color);
+    z-index: 1100;
+    transition: width 0.08s linear;
+}
+
 .post-prev-next {
     display: flex;
     justify-content: space-between;
@@ -173,7 +210,8 @@ footer {
 @media print {
     .navbar,
     .back-posts-wrap,
-    .controls-row {
+    .controls-row,
+    .reading-progress {
         display: none !important;
     }
 

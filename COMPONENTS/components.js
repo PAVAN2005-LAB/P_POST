@@ -53,7 +53,10 @@ function renderFooter() {
         postNav = `
             <div class="back-posts-wrap">
                 ${prevNextHtml}
-                <div><a href="../index.html" class="back-posts-btn">&larr; Back to all posts</a></div>
+                <div class="back-posts-actions">
+                    <a href="../index.html" class="back-posts-btn">&larr; Back to all posts</a>
+                    <button type="button" class="copy-link-btn" id="copy-post-link">Copy link</button>
+                </div>
             </div>
         `;
     }
@@ -64,4 +67,31 @@ function renderFooter() {
         &copy; 2026 PPOST. All rights reserved. &middot; <a href="https://ppost1.substack.com" target="_blank" rel="noopener noreferrer">Subscribe</a>
     </footer>
     `);
+
+    if (isPost) {
+        if (!document.getElementById('reading-progress-bar')) {
+            document.body.insertAdjacentHTML('afterbegin', '<div class="reading-progress" id="reading-progress-bar"></div>');
+            const bar = document.getElementById('reading-progress-bar');
+            const updateProgress = () => {
+                const doc = document.documentElement;
+                const scrollable = doc.scrollHeight - doc.clientHeight;
+                const pct = scrollable > 0 ? Math.min(100, (window.scrollY / scrollable) * 100) : 0;
+                bar.style.width = pct.toFixed(1) + '%';
+            };
+            window.addEventListener('scroll', updateProgress, { passive: true });
+            updateProgress();
+        }
+
+        const copyBtn = document.getElementById('copy-post-link');
+        if (copyBtn) {
+            copyBtn.addEventListener('click', () => {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(window.location.href).then(() => {
+                        copyBtn.textContent = 'Link copied!';
+                        setTimeout(() => { copyBtn.textContent = 'Copy link'; }, 2000);
+                    });
+                }
+            });
+        }
+    }
 }
