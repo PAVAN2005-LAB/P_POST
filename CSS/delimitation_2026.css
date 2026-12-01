@@ -199,15 +199,15 @@
 
 .india-map-wrap {
     width: 100%;
-    max-width: 360px;
+    max-width: 380px;
     margin: 0 auto;
 }
 
-.india-map-svg {
+.india-map-img {
     width: 100%;
     height: auto;
     display: block;
-    user-select: none;
+    border: 1px solid #eaeaea;
 }
 
 .map-zone {

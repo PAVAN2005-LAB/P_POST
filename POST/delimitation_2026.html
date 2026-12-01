@@ -49,49 +49,19 @@
 
             <div class="map-layout">
                 <div class="india-map-wrap">
-                    <svg viewBox="0 0 400 440" class="india-map-svg" id="india-region-map" role="img" aria-label="India 5-Region Delimitation Map">
-                        <!-- NORTH: JK, LA, HP, PB, CH, UK, HR, DL, RJ -->
-                        <path class="map-zone" data-region="North" fill="#e2e8f0"
-                              d="M115,18 L158,12 L192,28 L208,52 L196,76 L212,92 L202,116 L178,126 L166,144 L154,148 L142,172 L114,196 L82,190 L60,168 L74,142 L98,118 L108,92 L98,66 L112,42 Z" />
-
-                        <!-- CENTRAL: UP, MP, CG -->
-                        <path class="map-zone active" data-region="Central" fill="#fecaca"
-                              d="M166,144 L178,126 L202,116 L236,128 L256,146 L248,176 L238,202 L226,238 L208,246 L194,228 L154,222 L134,210 L142,172 L154,148 Z" />
-
-                        <!-- EAST & NORTHEAST: BR, JH, WB, OR, SK, AS, AR, NL, MN, MZ, TR, ML -->
-                        <path class="map-zone" data-region="East & Northeast" fill="#cbd5e1"
-                              d="M256,146 L290,144 L298,124 L308,124 L310,142 L326,136 L354,116 L382,126 L374,148 L362,166 L358,192 L344,198 L336,182 L322,192 L314,172 L298,174 L296,196 L282,216 L262,238 L236,246 L226,238 L238,202 L248,176 Z" />
-
-                        <!-- WEST: GJ, MH, GA, DN -->
-                        <path class="map-zone" data-region="West" fill="#f1f5f9"
-                              d="M82,190 L114,196 L142,172 L134,210 L154,222 L194,228 L190,264 L164,282 L138,298 L124,296 L114,264 L96,248 L66,242 L56,220 L74,204 Z" />
-
-                        <!-- SOUTH: AP, TG, KA, KL, TN, PY + AN & LD -->
-                        <path class="map-zone" data-region="South" fill="#e2e8f0"
-                              d="M194,228 L208,246 L226,238 L236,246 L218,274 L196,306 L194,344 L178,382 L162,406 L148,382 L136,348 L124,296 L138,298 L164,282 L190,264 Z" />
-                        <!-- Lakshadweep & Andaman & Nicobar -->
-                        <circle class="map-zone" data-region="South" fill="#e2e8f0" cx="102" cy="368" r="6" />
-                        <path class="map-zone" data-region="South" fill="#e2e8f0" d="M318,326 L326,326 L328,376 L320,376 Z" />
-
-                        <!-- Zone Labels -->
-                        <text x="142" y="106" class="map-label" data-region-label="North">NORTH</text>
-                        <text x="142" y="119" class="map-sublabel" data-region-sub="North">71 &rarr; 109 (+38)</text>
-
-                        <text x="196" y="180" class="map-label active-label" data-region-label="Central">CENTRAL</text>
-                        <text x="196" y="193" class="map-sublabel active-label" data-region-sub="Central">120 &rarr; 181 (+61)</text>
-
-                        <text x="292" y="168" class="map-label" data-region-label="East & Northeast">EAST &amp; NE</text>
-                        <text x="292" y="181" class="map-sublabel" data-region-sub="East & Northeast">142 &rarr; 215 (+73)</text>
-
-                        <text x="122" y="246" class="map-label" data-region-label="West">WEST</text>
-                        <text x="122" y="259" class="map-sublabel" data-region-sub="West">78 &rarr; 117 (+39)</text>
-
-                        <text x="170" y="324" class="map-label" data-region-label="South">SOUTH</text>
-                        <text x="170" y="337" class="map-sublabel" data-region-sub="South">132 &rarr; 199 (+67)</text>
-                    </svg>
+                    <img src="../IMAGE/india_5_regions_2026.jpg" alt="India 5-Region Delimitation Map with State Boundaries and Seat Totals" class="india-map-img">
                 </div>
 
-                <div class="region-detail-box" id="region-detail-box"></div>
+                <div>
+                    <div class="tab-group" id="region-tabs" style="margin-bottom: 0.75rem; flex-wrap: wrap;">
+                        <button type="button" class="tab-btn" data-region="North">North</button>
+                        <button type="button" class="tab-btn active" data-region="Central">Central</button>
+                        <button type="button" class="tab-btn" data-region="East & Northeast">East &amp; NE</button>
+                        <button type="button" class="tab-btn" data-region="West">West</button>
+                        <button type="button" class="tab-btn" data-region="South">South</button>
+                    </div>
+                    <div class="region-detail-box" id="region-detail-box"></div>
+                </div>
             </div>
 
             <div class="table-wrap" style="max-height: none;">
@@ -608,21 +578,13 @@
             });
 
             let activeRegion = 'Central';
-            const mapEl = document.getElementById('india-region-map');
+            const regionTabs = document.getElementById('region-tabs');
             const detailBox = document.getElementById('region-detail-box');
             const regionTbody = document.getElementById('region-summary-tbody');
             const regionTfoot = document.getElementById('region-summary-tfoot');
 
             function renderRegionSection() {
-                mapEl.querySelectorAll('.map-zone').forEach(z => {
-                    z.classList.toggle('active', z.dataset.region === activeRegion);
-                });
-                mapEl.querySelectorAll('[data-region-label]').forEach(l => {
-                    l.classList.toggle('active-label', l.dataset.regionLabel === activeRegion);
-                });
-                mapEl.querySelectorAll('[data-region-sub]').forEach(s => {
-                    s.classList.toggle('active-label', s.dataset.regionSub === activeRegion);
-                });
+                setActiveTab(regionTabs, 'region', activeRegion);
 
                 const r = regionStats.find(x => x.name === activeRegion);
                 if (r) {
@@ -687,10 +649,10 @@
                 `;
             }
 
-            mapEl.addEventListener('click', e => {
-                const zone = e.target.closest('.map-zone');
-                if (!zone) return;
-                activeRegion = zone.dataset.region;
+            regionTabs.addEventListener('click', e => {
+                const btn = e.target.closest('.tab-btn');
+                if (!btn) return;
+                activeRegion = btn.dataset.region;
                 renderRegionSection();
             });
 
