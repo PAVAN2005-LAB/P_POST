@@ -85,6 +85,16 @@ footer {
     text-align: left;
 }
 
+.post-prev-next {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #eaeaea;
+    flex-wrap: wrap;
+}
+
 .back-posts-btn {
     font-family: 'Lora', Georgia, serif;
     font-size: 1rem;
@@ -140,5 +150,24 @@ footer {
 
     .back-posts-wrap {
         padding: 0 16px;
+    }
+}
+
+/* Print / Save-as-PDF */
+@media print {
+    .navbar,
+    .back-posts-wrap,
+    .controls-row {
+        display: none !important;
+    }
+
+    body {
+        background: #ffffff;
+        color: #000000;
+    }
+
+    .container {
+        margin: 0;
+        max-width: 100%;
     }
 }

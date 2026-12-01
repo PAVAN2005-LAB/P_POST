@@ -13,14 +13,44 @@ function renderHeader(basePath) {
     `);
 }
 
+const PPOST_LIST = [
+    { file: 'delimitation_2026.html', title: "India's 2026 Delimitation Projections" },
+    { file: 'aadhaar_stack.html', title: "India's Identity Stack" },
+    { file: 'chromium_memory.html', title: "Reactive Memory Management Is Not Enough" },
+    { file: 'india_lag.html', title: "The Digital Sovereignty Manifesto" },
+    { file: 'github_density.html', title: "The Density Deficit" },
+    { file: 'intentional_consumerism.html', title: "Intentional Consumerism" }
+];
+
 function renderFooter() {
-    const isPost = window.location.pathname.toLowerCase().includes('/post/');
-    const backBtn = isPost
-        ? '<div class="back-posts-wrap"><a href="../index.html" class="back-posts-btn">&larr; Back to all posts</a></div>'
-        : '';
+    const path = window.location.pathname.toLowerCase();
+    const isPost = path.includes('/post/');
+    let postNav = '';
+
+    if (isPost) {
+        const currentFile = path.split('/').pop();
+        const idx = PPOST_LIST.findIndex(p => p.file === currentFile);
+        const newer = idx > 0 ? PPOST_LIST[idx - 1] : null;
+        const older = (idx !== -1 && idx < PPOST_LIST.length - 1) ? PPOST_LIST[idx + 1] : null;
+
+        const prevNextHtml = (newer || older) ? `
+            <div class="post-prev-next">
+                <div>${newer ? `<a href="${newer.file}" class="back-posts-btn">&larr; Newer: ${newer.title}</a>` : ''}</div>
+                <div style="text-align:right;">${older ? `<a href="${older.file}" class="back-posts-btn">Older: ${older.title} &rarr;</a>` : ''}</div>
+            </div>
+        ` : '';
+
+        postNav = `
+            <div class="back-posts-wrap">
+                ${prevNextHtml}
+                <div><a href="../index.html" class="back-posts-btn">&larr; Back to all posts</a></div>
+            </div>
+        `;
+    }
+
     document.write(`
     <footer>
-        ${backBtn}
+        ${postNav}
         &copy; 2026 PPOST. All rights reserved.
     </footer>
     `);
