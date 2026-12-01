@@ -79,7 +79,10 @@ footer {
 }
 
 .back-posts-wrap {
-    margin-bottom: 2rem;
+    max-width: 680px;
+    margin: 0 auto 2.5rem auto;
+    padding: 0 20px;
+    text-align: left;
 }
 
 .back-posts-btn {
@@ -133,5 +136,9 @@ footer {
 
     footer {
         padding: 2.5rem 1rem;
+    }
+
+    .back-posts-wrap {
+        padding: 0 16px;
     }
 }
