@@ -61,7 +61,7 @@ function renderFooter() {
     insertHtmlAtScript(`
     <footer>
         ${postNav}
-        &copy; 2026 PPOST. All rights reserved. &middot; <a href="${basePath}feed.xml">RSS</a>
+        &copy; 2026 PPOST. All rights reserved. &middot; <a href="mailto:pavan.yadav.sde@gmail.com?subject=Subscribe%20to%20PPOST">Subscribe</a> &middot; <a href="${basePath}feed.xml">RSS</a>
     </footer>
     `);
 }
