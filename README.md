@@ -26,6 +26,7 @@
 | 4 | [Reactive Memory Management Is Not Enough](https://ppost.is-a.dev/POST/chromium_memory.html) | Chromium's architecture and the case for predictive memory orchestration |
 | 5 | [India's Identity Stack](https://ppost.is-a.dev/POST/aadhaar_stack.html) | How Aadhaar authenticates 1.4 billion people at ~925 verifications/second |
 | 6 | [India's 2026 Delimitation Projections](https://ppost.is-a.dev/POST/delimitation_2026.html) | Interactive state & district-wise seat projections across 36 States/UTs and 536 district units |
+| 7 | [India's Institutes of National Importance](https://ppost.is-a.dev/POST/ini_india.html) | All 173 statutory INIs across 13 categories: establishment waves, governing Acts, and entrance exams |
 
 
 

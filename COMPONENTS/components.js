@@ -24,6 +24,7 @@ function renderHeader(basePath) {
 }
 
 const PPOST_LIST = [
+    { file: 'ini_india.html', title: "India's Institutes of National Importance" },
     { file: 'delimitation_2026.html', title: "India's 2026 Delimitation Projections" },
     { file: 'aadhaar_stack.html', title: "India's Identity Stack" },
     { file: 'chromium_memory.html', title: "Reactive Memory Management Is Not Enough" },
