@@ -202,14 +202,16 @@ flowchart TD
             </div>
 
             <div class="table-wrap">
-                <table class="editorial-table">
+                <table class="editorial-table" id="ini-table">
                     <thead>
                         <tr>
-                            <th>Institution</th>
-                            <th>Category</th>
-                            <th>Location</th>
-                            <th class="num">Established</th>
-                            <th>Primary Entrance Test</th>
+                            <th class="num">#</th>
+                            <th class="sortable" data-sort="name">Institution</th>
+                            <th class="sortable" data-sort="city">City</th>
+                            <th class="sortable" data-sort="state">State / UT</th>
+                            <th class="sortable num" data-sort="est">Established</th>
+                            <th>Studies / Programs</th>
+                            <th>Entrance Test(s)</th>
                         </tr>
                     </thead>
                     <tbody id="ini-tbody"></tbody>
@@ -352,44 +354,73 @@ flowchart TD
             const searchInput = document.getElementById('ini-search');
             const iniTbody = document.getElementById('ini-tbody');
             const iniCount = document.getElementById('ini-count');
+            const iniHead = document.querySelector('#ini-table thead');
+            let sortKey = 'est';
+            let sortDir = 'asc';
 
             function getFilteredInstitutes() {
                 const cat = catSelect.value;
                 const q = searchInput.value.trim().toLowerCase();
-                return DATA.institutes.filter(i => {
+                const list = DATA.institutes.filter(i => {
                     if (cat !== 'ALL' && i.cat !== cat) return false;
                     if (!q) return true;
                     return (
                         i.name.toLowerCase().includes(q) ||
                         i.city.toLowerCase().includes(q) ||
+                        i.state.toLowerCase().includes(q) ||
+                        i.studies.toLowerCase().includes(q) ||
                         String(i.est).includes(q) ||
                         i.exam.toLowerCase().includes(q) ||
                         i.cat.toLowerCase().includes(q)
                     );
                 });
+
+                const dir = sortDir === 'asc' ? 1 : -1;
+                list.sort((a, b) => {
+                    const va = a[sortKey];
+                    const vb = b[sortKey];
+                    if (typeof va === 'number' && typeof vb === 'number') return (va - vb) * dir;
+                    return String(va).localeCompare(String(vb)) * dir;
+                });
+                return list;
             }
 
             function renderInstitutes() {
                 const list = getFilteredInstitutes();
-                iniTbody.innerHTML = list.map(i => `
+                iniTbody.innerHTML = list.map((i, idx) => `
                     <tr>
-                        <td><strong>${escapeHtml(i.name)}</strong></td>
-                        <td>${escapeHtml(i.cat)}</td>
+                        <td class="num">${idx + 1}</td>
+                        <td style="min-width:240px;"><strong>${escapeHtml(i.name)}</strong></td>
                         <td>${escapeHtml(i.city)}</td>
+                        <td>${escapeHtml(i.state)}</td>
                         <td class="num">${escapeHtml(i.est)}</td>
-                        <td>${escapeHtml(i.exam)}</td>
+                        <td style="min-width:200px;">${escapeHtml(i.studies)}</td>
+                        <td style="min-width:150px;">${escapeHtml(i.exam)}</td>
                     </tr>
                 `).join('');
-                iniCount.textContent = `Showing ${list.length} of ${DATA.institutes.length} featured statutory campuses (173 total INIs)`;
+                iniCount.textContent = `Showing ${list.length} of ${DATA.institutes.length} statutory campuses`;
             }
+
+            iniHead.addEventListener('click', e => {
+                const th = e.target.closest('th.sortable');
+                if (!th) return;
+                const key = th.dataset.sort;
+                if (sortKey === key) {
+                    sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+                } else {
+                    sortKey = key;
+                    sortDir = 'asc';
+                }
+                renderInstitutes();
+            });
 
             catSelect.addEventListener('change', renderInstitutes);
             searchInput.addEventListener('input', renderInstitutes);
 
             document.getElementById('export-ini-csv').addEventListener('click', () => {
                 const list = getFilteredInstitutes();
-                const rows = [['Institution', 'Category', 'Location', 'Established', 'Entrance Test']];
-                list.forEach(i => rows.push([i.name, i.cat, i.city, i.est, i.exam]));
+                const rows = [['S.No.', 'Institution', 'Category', 'City', 'State / UT', 'Established', 'Studies / Programs', 'Entrance Test(s)']];
+                list.forEach((i, idx) => rows.push([idx + 1, i.name, i.cat, i.city, i.state, i.est, i.studies, i.exam]));
                 const csv = rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\n');
                 const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
                 const url = URL.createObjectURL(blob);
